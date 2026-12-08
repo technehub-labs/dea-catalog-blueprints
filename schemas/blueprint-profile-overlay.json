@@ -780,7 +780,42 @@
           "type": "string"
         },
         "deferral": {
-          "type": "object"
+          "type": "object",
+          "required": [
+            "approval_reference",
+            "authorising_role",
+            "rationale",
+            "scope",
+            "review_condition",
+            "approved_at"
+          ],
+          "properties": {
+            "approval_reference": {
+              "type": "string",
+              "minLength": 1
+            },
+            "authorising_role": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "review_condition": {
+              "type": "string",
+              "minLength": 1
+            },
+            "approved_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "additionalProperties": false
         },
         "relationship": {
           "type": "object",

@@ -25,17 +25,25 @@ Validation is specified as five ordered stages. A later stage must not conceal a
 
 The repository's existing allocation, authorship and entity-system checks remain independent gates. A profile validator must not replace or weaken them.
 
-## 3. Contract reconciliation required before fixtures become normative
+## 3. Contract reconciliation decisions
 
-The merged profile artifacts contain a small number of representation differences that must be resolved before a validator treats the YAML, Markdown and JSON Schema as one authoritative contract:
+The merged profile, record proposal and overlay were compared field-by-field. This tranche resolves the five discrepancies identified in the initial validation design:
 
-1. The YAML `content_contract.required` list omits `included` and `excluded`, although they are defined under `fields`, described in the design, and required by the JSON overlay.
-2. The JSON overlay defines `external_catalogue_references` using `definitions.typedReference`; the YAML describes a generic typed-reference contract but does not explicitly declare that property in the content contract.
-3. The JSON overlay's intended-outcome item requires `outcome` and singular `success_measure`; the earlier record proposal uses a `success_measures` concept. The canonical field name and cardinality need an explicit decision.
-4. The profile YAML says scenario `flow`; the earlier record proposal calls the concept `interaction_or_operating_flow`. The chosen property name must be consistent across profile, fixtures and validator.
-5. The typed-reference schema and YAML contract must be reconciled field-by-field, including relationship evidence and the semantics of an approved deferral.
+| Finding | Reconciliation decision | Contract consequence |
+|---|---|---|
+| `included` / `excluded` requiredness | Both are required catalogue content fields. `included` must contain at least one item; `excluded` may be empty. | Added to the profile YAML required list; retained as required in the overlay. |
+| External catalogue references | The property name is `external_catalogue_references`. It is optional at the top level and required only when the Blueprint relies on external catalogue entities beyond its selected AP composition. | Explicitly declared in the profile YAML and mapped to the shared typed-reference contract. |
+| Outcome measures | `intended_outcomes` is an array of objects. Each object contains `outcome` and one `success_measure`. There is no separate `success_measures` collection. | Record proposal aligned to the overlay's singular per-outcome field. |
+| Scenario flow | The canonical property is `flow`. | Record proposal aligned to the profile YAML and overlay. |
+| Typed-reference parity | Relationship evidence has required `predicate` and `direction`, with optional source relationship ID/status and provenance verification. A deferred reference must carry a structured deferral record. | YAML and record proposal now enumerate the same relationship and deferral fields; overlay constrains the deferral object. |
 
-These are contract reconciliation items, not evidence that the merged PR is invalid. Until resolved, the validator design treats the merged JSON Schema as a draft implementation artifact and the profile YAML/Markdown as a proposal requiring alignment. No fixture may silently choose between conflicting names.
+### Deferral contract status
+
+The proposed profile-local deferral object contains `approval_reference`, `authorising_role`, `rationale`, `scope`, `review_condition` and `approved_at`. This is a machine-checkable minimum for a claimed deferral, not a declaration of a new enterprise approval authority or approval-state vocabulary. Governance must confirm the authoritative approval evidence and role model before the contract becomes normative. A deferred reference remains unresolved and must never be reported as verified.
+
+### Remaining authority boundary
+
+The crosswalk resolves representation differences; it does not approve the profile. The profile remains research-only. The upstream schema defect, draft metamodel manifest, dependency activation and governance approval remain independent blockers. The schema's external reference property remains optional, and semantic validation must enforce its conditional use and the deferral rule.
 
 ## 4. Rule catalogue
 
