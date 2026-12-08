@@ -1,0 +1,347 @@
+blueprint_record_profile:
+  schema_version: "0.1.0"
+  status: "research-proposal"
+  normative: false
+  repository_entity:
+    entity_name: "Blueprint"
+    class_alias: "BLU"
+    entity_id: "dea:entity-blueprint"
+    layer: "L2"
+    building_block: "L2-reusable-knowledge"
+    pinned_model:
+      repository: "technehub-labs/dea-architecture-framework"
+      path: "model/opendeam-model.yaml"
+      ref: "v0.4.0"
+      version: "0.4.0"
+  canonical_admission:
+    canonical_id_required: true
+    candidate_ids_are_canonical_ids: false
+    canonical_id_pattern_source: "reconciliation/entity-system-registry.yaml"
+    required_type: "Blueprint"
+    minimum_composed_architecture_patterns: 1
+    canonical_record_location: "entities/"
+    research_records_must_remain_outside_entities: true
+  identity:
+    required:
+      - "id"
+      - "type"
+      - "name"
+      - "version"
+      - "domain"
+      - "abstraction_level"
+    fields:
+      id:
+        description: "Canonical DEA Blueprint identifier assigned only at admission."
+        example: null
+      type:
+        const: "Blueprint"
+      name:
+        max_length: 200
+      description:
+        max_length: 2000
+      version:
+        format: "semver"
+        note: "Blueprint record version, not model version, repository release or source-record version."
+      domain:
+        description: "Primary architectural domain using the approved Blueprint profile vocabulary."
+        vocabulary_status: "requires-reconciliation-with-pinned-schema"
+      abstraction_level:
+        allowed:
+          - "conceptual"
+          - "logical"
+          - "physical"
+        vocabulary_status: "inspect-current-schema-and-pinned-version-before-normative-use"
+  content:
+    definition_and_scope:
+      required:
+        - "purpose"
+        - "scope"
+        - "included"
+        - "excluded"
+      fields:
+        purpose: {}
+        scope: {}
+        included: {}
+        excluded: {}
+    applicability:
+      required:
+        - "intended_adopters"
+        - "contexts"
+        - "assumptions"
+        - "constraints"
+        - "preconditions"
+      fields:
+        intended_adopters: {}
+        contexts: {}
+        assumptions: {}
+        constraints: {}
+        preconditions: {}
+    outcomes:
+      required:
+        - "intended_outcomes"
+        - "success_measures"
+      fields:
+        intended_outcomes: {}
+        success_measures: {}
+    composition:
+      required: true
+      relationship:
+        source_type: "Blueprint"
+        target_type: "ArchitecturePattern"
+        predicate_label: "composed of"
+        relationship_type: "composition"
+        pinned_model_cardinality: "1:1..N"
+        minimum_targets: 1
+      selected_pattern:
+        required_fields:
+          - "entity_type"
+          - "entity_id"
+          - "repository"
+          - "source_pin"
+          - "composition_role"
+          - "applicability"
+          - "scenario_ids"
+          - "view_ids"
+          - "rationale"
+          - "source_lifecycle_status"
+          - "source_approval_status"
+          - "verification_status"
+        composition_role:
+          allowed:
+            - "direct-supporting"
+            - "conditional-supporting"
+          note: "Research classifications; final controlled vocabulary requires review."
+        mandatory_pattern_policy: "No individual AP is mandatory by default. The Blueprint must compose at least one AP; each selected AP requires contextual justification."
+    external_references:
+      required_when_relevant: true
+      no_definition_duplication: true
+      reference_fields:
+        required:
+          - "entity_type"
+          - "entity_id"
+          - "repository"
+          - "source_pin"
+          - "verification_status"
+        optional:
+          - "record_path"
+          - "relationship"
+          - "source_lifecycle_status"
+          - "source_approval_status"
+          - "last_verified_at"
+          - "evidence_ids"
+          - "unresolved_reason"
+          - "deferral"
+        relationship_fields:
+          - "predicate"
+          - "direction"
+          - "source_relationship_id"
+          - "source_relationship_status"
+          - "provenance_verification_status"
+        source_pin:
+          required: true
+          accepted_forms:
+            - "immutable Git commit SHA"
+            - "release tag resolved to immutable commit SHA"
+          mutable_branch_only: false
+        verification_status_vocabulary:
+          - "verified"
+          - "unverified"
+          - "unresolved"
+          - "not-applicable"
+          - "deferred"
+          status: "proposed"
+        source_status_separation:
+          preserve_source_lifecycle: true
+          preserve_source_approval: true
+          local_reference_verification_is_independent: true
+    scenarios:
+      required: true
+      fields:
+        - "scenario_id"
+        - "name"
+        - "context"
+        - "actors_and_systems"
+        - "trigger"
+        - "interaction_or_operating_flow"
+        - "expected_outcome"
+        - "failure_conditions"
+        - "evidence_ids"
+        - "view_ids"
+        - "decision_ids"
+    architecture_views:
+      required: true
+      fields:
+        - "view_id"
+        - "name"
+        - "purpose"
+        - "scope"
+        - "concerns"
+        - "artifact_uri"
+        - "status"
+        - "scenario_ids"
+        - "decision_ids"
+        - "owner"
+      note: "The ESI-V01 through ESI-V10 view set is pilot-specific, not a universal mandatory view taxonomy."
+    decisions:
+      required: true
+      fields:
+        - "decision_id"
+        - "question"
+        - "context"
+        - "options"
+        - "selected_option"
+        - "rationale"
+        - "consequences"
+        - "trade_offs"
+        - "scenario_ids"
+        - "view_ids"
+        - "pattern_ids"
+        - "evidence_ids"
+        - "decision_owner"
+        - "decision_date"
+    quality_and_operations:
+      required: true
+      fields:
+        - "quality_attributes"
+        - "measurable_targets"
+        - "failure_behaviour"
+        - "security_and_privacy"
+        - "information_classification"
+        - "control_mappings"
+        - "observability"
+        - "operational_ownership"
+        - "support_model"
+        - "continuity_and_recovery"
+        - "cost_and_capacity"
+    evidence:
+      required: true
+      evidence_fields:
+        required:
+          - "evidence_id"
+          - "evidence_type"
+          - "supports"
+          - "source"
+          - "observed_or_collected_at"
+          - "scope"
+          - "confidence"
+          - "review_status"
+        optional:
+          - "evidence_uri"
+          - "stakeholder_role"
+          - "limitations"
+          - "classification"
+          - "reviewer"
+          - "supersedes_evidence_id"
+        evidence_types:
+          - "stakeholder"
+          - "operational"
+          - "architecture"
+          - "source-catalogue"
+          - "policy-control"
+          - "measurement"
+          - "test"
+          - "implementation"
+        confidence:
+          - "low"
+          - "medium"
+          - "high"
+        review_status:
+          - "unreviewed"
+          - "accepted"
+          - "challenged"
+          - "superseded"
+          - "withdrawn"
+    governance:
+      required: true
+      fields:
+        - "accountable_owner"
+        - "domain_owner"
+        - "independent_reviewers"
+        - "approver_roles"
+        - "maintenance_owner"
+        - "review_cadence"
+        - "conformance_evidence"
+        - "release_reference"
+    open_issues:
+      required: true
+      may_be_empty: true
+      fields:
+        - "issue_id"
+        - "description"
+        - "impact"
+        - "owner"
+        - "target_resolution"
+        - "proposed_disposition"
+        - "approval_reference"
+  state_axes:
+    lifecycle:
+      authority: "OpenDEAM v0.4.0 root model"
+      values:
+        - "proposed"
+        - "planned"
+        - "scaffold"
+        - "existing"
+        - "deprecated"
+        - "retired"
+      lifecycle_is_not_approval: true
+    record_review:
+      status: "research-proposal"
+      values:
+        - "not-submitted"
+        - "in-review"
+        - "changes-requested"
+        - "accepted"
+        - "rejected"
+      note: "Must be reconciled with existing repository and org governance vocabularies before normative adoption."
+    source_reference_verification:
+      independent_of_lifecycle_and_approval: true
+  illustrative_candidate_mapping:
+    candidate_id: "BLU-CAND-021"
+    canonical_id: null
+    candidate_name: "Enterprise Systems Integration"
+    record_created: false
+    lifecycle_status: "planned"
+    review_status: "not-submitted"
+    composition:
+      selected_patterns: []
+      provisional_associations_source: "research/PATTERN-DEPENDENCY-MAP.yaml"
+      provisional_association_count: 48
+      no_association_is_automatically_mandatory: true
+    scenarios:
+      - "ESI-S01"
+      - "ESI-S02"
+      - "ESI-S03"
+      - "ESI-S04"
+      - "ESI-S05"
+      - "ESI-S06"
+    architecture_views:
+      - "ESI-V01"
+      - "ESI-V02"
+      - "ESI-V03"
+      - "ESI-V04"
+      - "ESI-V05"
+      - "ESI-V06"
+      - "ESI-V07"
+      - "ESI-V08"
+      - "ESI-V09"
+      - "ESI-V10"
+    minimum_initial_evidence_scenarios:
+      - "ESI-S01"
+      - "ESI-S02"
+      - "ESI-S06"
+    outstanding_evidence:
+      - "Adopter context and stakeholder validation"
+      - "Measured non-functional requirements"
+      - "Service record lifecycle and approval verification"
+      - "Event-stream interface and producer/consumer evidence"
+      - "Replay, ordering, schema evolution and retention evidence"
+      - "Recovery objectives, runbooks and operational ownership"
+      - "Exact applicable information asset references"
+      - "Authoritative identity, security and privacy references"
+      - "Independent review of the pilot view set"
+  explicit_non_goals:
+    - "No canonical Blueprint record is created by this proposal."
+    - "No lifecycle promotion from planned is requested."
+    - "No metamodel pointer or root-model change is proposed."
+    - "No source-owned external definition or relationship is duplicated."
+    - "No canonical ID is preallocated to BLU-CAND-021."
