@@ -26,12 +26,12 @@ Machine-readable mapping: [PATTERN-DEPENDENCY-MAP.yaml](./PATTERN-DEPENDENCY-MAP
 |---|---|---|
 | Business Capability Architecture | Decompose by Business Capability; Decompose by Domain-Driven Bounded Context | Partial. These address service/domain decomposition, not a complete business architecture. |
 | Enterprise Systems Integration | API Gateway; Message; Message Channel; Message Endpoint; Message Router; Message Translator; Normalizer; Pipes and Filters; Splitter; Aggregator; Publish-Subscribe Channel; Publisher/Subscriber; Event-Driven Consumer; Polling Consumer; Guaranteed Delivery; Idempotent Consumer; Dead Letter Channel; Retry; Queue-Based Load Leveling; Async Request-Reply; Correlation Identifier; Gateway Routing/Aggregation; Content Enricher; Claim Check; Saga; Compensating Transaction; Transaction Outbox; Transaction Log Tailing; Distributed Tracing; Log Aggregation; Wire Tap; Control Bus; Throttling; Gatekeeper; Ambassador; Circuit Breaker; Bulkhead; Server-Side Service Discovery; CQRS; CQRS View / Materialized View Query; Event Sourcing; Anti-Corruption Layer | Substantial reusable pattern coverage across API mediation, messaging, transformation, delivery, event publication, coordination and operations. Still not a complete enterprise integration architecture. |
-| Application Modernisation | Strangler Fig; Anti-Corruption Layer; API Gateway (conditional) | Promising but partial. Migration and transition concerns extend beyond these patterns. |
+| Application Modernisation | Strangler Fig; Anti-Corruption Layer; API Gateway (conditional) | Retained consolidated candidate. Includes transition architecture, migration, coexistence, cutover, rollback and retirement views. |
 | Cloud Architecture | Infrastructure as Code; Immutable Infrastructure; Sidecar Proxy Mesh (conditional) | Partial. No broad cloud landing-zone or workload architecture coverage established. |
 | Identity and Access Architecture | Federated Identity | Insufficient. Federation alone does not cover IAM. |
 | Multi-Agent Systems Architecture | Scheduler Agent Supervisor | Insufficient. Orchestration alone does not cover the multi-agent system. |
-| Legacy Transformation Architecture | Strangler Fig; Anti-Corruption Layer | Promising but partial. Needs migration, coexistence and retirement design. |
-| Integration Hub Reference Model | API Gateway; Saga; Transaction Outbox (all conditional) | Promising but partial. These do not establish an integration-hub reference model. |
+| Legacy Transformation Architecture | Strangler Fig; Anti-Corruption Layer | Merge-review into Application Modernisation; no distinct reusable target state established in this pass. |
+| Integration Hub Reference Model | API Gateway; Saga; Transaction Outbox (all conditional) | Merge-review into Enterprise Systems Integration as a possible topology/deployment view, not a separate reference-model Blueprint. |
 | Data Mesh Reference Model | No direct AP identified | No direct coverage in the current 85-record AP set. |
 
 Exact identifiers and record paths are in the YAML map. The mapped APs remain independently owned by `dea-catalog-patterns`.
