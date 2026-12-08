@@ -81,8 +81,13 @@ blueprint_catalogue_profile:
         type: "string"
         min_length: 1
       scope:
-        type: "object"
-        required: ["statement", "included", "excluded"]
+        type: "string"
+        min_length: 1
+      included:
+        type: "array"
+        min_items: 1
+      excluded:
+        type: "array"
       applicability:
         type: "object"
         required: ["intended_adopters", "contexts", "assumptions", "constraints", "preconditions"]
