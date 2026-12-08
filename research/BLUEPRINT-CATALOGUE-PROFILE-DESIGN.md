@@ -20,6 +20,8 @@ The inspected upstream Blueprint schema is:
 - Artifact: `schemas/entities/blueprint.json`
 - Immutable commit: `8da4ebf96f9855a1a1571952f225aaba36951183`
 - Git blob SHA: `30952d393a01afc91ef327f4c34433d6c603c31c`
+- Transitive base entity schema: `schemas/entities/entity.json`, blob SHA `0bf6fafd7d2fb536f0ef08f953592443d5288193`
+- Relationship schema: `schemas/relationships/relationship-instance.json`, blob SHA `fbe116255bf108c47f90c7aa941d68af1175cbfa`
 - JSON Schema dialect: Draft 7
 - Declared metamodel version: `1.0.0`
 
@@ -37,7 +39,7 @@ The profile has three validation layers:
 2. **Catalogue profile overlay:** adds catalogue-required fields and local structures using Draft 7 `allOf` composition.
 3. **Semantic and repository conformance:** validates cross-record and cross-file invariants that JSON Schema cannot establish, including target existence, typed target resolution, composition cardinality, source-pin integrity and evidence traceability.
 
-The overlay references the upstream schema by immutable commit URL. A future validator must resolve that URI from a pre-fetched, integrity-checked dependency set; it must not fetch mutable `main` or perform arbitrary network resolution during validation. The profile remains non-normative until that resolver and the upstream dependency lock are approved.
+The overlay references the upstream schema by immutable commit URL. The upstream Blueprint schema has transitive references to the relationship-instance schema and the base Entity schema (through `metadata`). A future validator must resolve the complete transitive dependency closure from a pre-fetched, integrity-checked dependency set; it must not fetch mutable `main` or perform arbitrary network resolution during validation. The profile remains non-normative until that resolver and the upstream dependency lock are approved.
 
 ## 4. Catalogue-required fields
 
