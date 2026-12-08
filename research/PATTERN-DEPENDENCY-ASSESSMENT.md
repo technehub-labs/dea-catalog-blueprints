@@ -8,7 +8,7 @@ This assessment examines the canonical Architecture Pattern records in `technehu
 
 The generated `CATALOG.yaml` contains 2,282 canonical entities overall, but only **85 entries are typed `ArchitecturePattern`**. The mapping is restricted to records where `type: ArchitecturePattern` and `state: canonical`. The catalogue snapshot used here has blob SHA `1f8c3c7b4befe5b003107cbb6e9f1d4b0b2486f5`.
 
-Sixty-four of the 85 canonical Architecture Pattern records have now been inspected at entity-file level for their problem, solution, applicability and provenance. The full set of 85 was inventoried by type and canonical state; the remaining 21 records are outside the current detailed review. The Enterprise Systems Integration mapping below is based on the inspected records and is a focused discovery assessment, not a complete record-by-record analysis of all 85 patterns against all 58 Blueprint candidates.
+All 85 canonical Architecture Pattern records have now been inventoried and inspected at entity-file level for their problem, solution, applicability and provenance. This closes the record-level review of the AP corpus for this tranche. The Enterprise Systems Integration mapping is a focused discovery assessment, not a complete record-by-record analysis of all 85 patterns against all 58 Blueprint candidates.
 
 Machine-readable mapping: [PATTERN-DEPENDENCY-MAP.yaml](./PATTERN-DEPENDENCY-MAP.yaml).
 
@@ -25,7 +25,7 @@ Machine-readable mapping: [PATTERN-DEPENDENCY-MAP.yaml](./PATTERN-DEPENDENCY-MAP
 | Candidate | Relevant canonical APs identified | Coverage assessment |
 |---|---|---|
 | Business Capability Architecture | Decompose by Business Capability; Decompose by Domain-Driven Bounded Context | Partial. These address service/domain decomposition, not a complete business architecture. |
-| Enterprise Systems Integration | API Gateway; Message; Message Channel; Message Endpoint; Message Router; Message Translator; Normalizer; Pipes and Filters; Splitter; Aggregator; Publish-Subscribe Channel; Publisher/Subscriber; Event-Driven Consumer; Polling Consumer; Guaranteed Delivery; Idempotent Consumer; Dead Letter Channel; Retry; Queue-Based Load Leveling; Async Request-Reply; Correlation Identifier; Gateway Routing/Aggregation; Content Enricher; Claim Check; Saga; Compensating Transaction; Transaction Outbox; Transaction Log Tailing; Distributed Tracing; Log Aggregation; Wire Tap; Control Bus; Throttling; Gatekeeper; Ambassador; Circuit Breaker; Bulkhead; Server-Side Service Discovery; CQRS; Event Sourcing; Anti-Corruption Layer | Substantial reusable pattern coverage across API mediation, messaging, transformation, delivery, event publication, coordination and operations. Still not a complete enterprise integration architecture. |
+| Enterprise Systems Integration | API Gateway; Message; Message Channel; Message Endpoint; Message Router; Message Translator; Normalizer; Pipes and Filters; Splitter; Aggregator; Publish-Subscribe Channel; Publisher/Subscriber; Event-Driven Consumer; Polling Consumer; Guaranteed Delivery; Idempotent Consumer; Dead Letter Channel; Retry; Queue-Based Load Leveling; Async Request-Reply; Correlation Identifier; Gateway Routing/Aggregation; Content Enricher; Claim Check; Saga; Compensating Transaction; Transaction Outbox; Transaction Log Tailing; Distributed Tracing; Log Aggregation; Wire Tap; Control Bus; Throttling; Gatekeeper; Ambassador; Circuit Breaker; Bulkhead; Server-Side Service Discovery; CQRS; CQRS View / Materialized View Query; Event Sourcing; Anti-Corruption Layer | Substantial reusable pattern coverage across API mediation, messaging, transformation, delivery, event publication, coordination and operations. Still not a complete enterprise integration architecture. |
 | Application Modernisation | Strangler Fig; Anti-Corruption Layer; API Gateway (conditional) | Promising but partial. Migration and transition concerns extend beyond these patterns. |
 | Cloud Architecture | Infrastructure as Code; Immutable Infrastructure; Sidecar Proxy Mesh (conditional) | Partial. No broad cloud landing-zone or workload architecture coverage established. |
 | Identity and Access Architecture | Federated Identity | Insufficient. Federation alone does not cover IAM. |
@@ -38,18 +38,18 @@ Exact identifiers and record paths are in the YAML map. The mapped APs remain in
 
 ## 4. Enterprise Systems Integration: expanded record-level findings
 
-The focused review examined the problem, solution and applicability statements of the integration-relevant AP records rather than relying on titles alone. The 43 associations in the machine-readable map are **supporting options**, not a prescribed stack or a claim that every pattern belongs in every implementation.
+The focused review examined the problem, solution and applicability statements of the integration-relevant AP records rather than relying on titles alone. The 48 associations in the machine-readable map are **supporting options**, not a prescribed stack or a claim that every pattern belongs in every implementation.
 
 ### Concern groups
 
 | Concern | Relevant AP mechanisms | Architectural interpretation |
 |---|---|---|
 | API and edge mediation | API Gateway; Gateway Routing; Gateway Aggregation; Gatekeeper; Ambassador; Backend for Frontend; Backends for Frontends; API Composition | Select according to consumer topology, trust boundary, routing needs and client-specific composition. These are not interchangeable. |
-| Message-based connectivity | Message; Message Channel; Message Endpoint; Publisher/Subscriber; Publish-Subscribe Channel; Event-Driven Consumer; Polling Consumer | Establishes asynchronous decoupling. Channel semantics, delivery model and consumer pacing must be explicit. |
+| Message-based connectivity | Message; Message Channel; Message Endpoint; Message Sequence; Publisher/Subscriber; Publish-Subscribe Channel; Event-Driven Consumer; Polling Consumer | Establishes asynchronous decoupling. Channel semantics, delivery model and consumer pacing must be explicit. |
 | Routing and transformation | Message Router; Message Translator; Normalizer; Content Enricher; Splitter; Aggregator; Pipes and Filters | Covers routing, format conversion, canonicalisation, enrichment, decomposition, recombination and staged processing. |
-| Reliability and flow control | Guaranteed Delivery; Idempotent Consumer; Dead Letter Channel; Retry; Queue-Based Load Leveling; Priority Queue; Competing Consumers; Throttling; Claim Check; Correlation Identifier; Async Request-Reply | Addresses persistence, duplicates, poison messages, transient failure, back-pressure, prioritisation, scale, payload size and request/reply correlation. Policies and operational thresholds remain Blueprint decisions. |
+| Reliability and flow control | Guaranteed Delivery; Idempotent Consumer; Dead Letter Channel; Retry; Queue-Based Load Leveling; Priority Queue; Competing Consumers; Throttling; Claim Check; Valet Key; Correlation Identifier; Async Request-Reply | Addresses persistence, duplicates, poison messages, transient failure, back-pressure, prioritisation, scale, payload size and request/reply correlation. Policies and operational thresholds remain Blueprint decisions. |
 | Event and transaction coordination | Transaction Outbox; Transaction Log Tailing; Saga; Compensating Transaction; Choreography; CQRS; Event Sourcing | These solve different problems. Outbox and log tailing are alternative publication mechanisms in suitable contexts; Saga and Choreography concern workflow coordination; Event Sourcing and CQRS are domain/data design choices, not default integration prerequisites. |
-| Runtime resilience and operations | Circuit Breaker; Bulkhead; Service Discovery / Server-Side Discovery; Distributed Tracing; Log Aggregation; Health Check API; Health Endpoint Monitoring; Wire Tap; Control Bus | Provides resilience, endpoint discovery, observability, health, audit and runtime management. Operational ownership and service objectives still need to be defined. |
+| Runtime resilience and operations | Circuit Breaker; Bulkhead; Service Discovery / Server-Side Discovery; Service Discovery / Client-Side Discovery; Service Registration; Distributed Tracing; Log Aggregation; Health Check API; Health Endpoint Monitoring; Wire Tap; Control Bus | Provides resilience, endpoint discovery, observability, health, audit and runtime management. Operational ownership and service objectives still need to be defined. |
 | Legacy and heterogeneous integration | Anti-Corruption Layer; Strangler Fig; Message Translator; Normalizer; Gatekeeper | Useful at system and model boundaries. Strangler Fig is principally a transformation pattern and should not be treated as a mandatory integration component. |
 
 ### Composition cautions
@@ -80,13 +80,51 @@ These are Blueprint-level views, decisions, controls or references to authoritat
 The discovery process surfaced lexical matches that must not become dependencies:
 
 - **Federated Identity** is not a pattern for a Federated Enterprise Model. Identity federation and enterprise governance federation are different concerns.
-- **Shared Database per Service** is not a Shared Services Model. It is a data persistence pattern.
+- **Shared Database per Service** is not a Shared Services Model or an integration-hub architecture. It is a transitional data-persistence pattern for a bounded group of services.
+- **Zero-Downtime Deployment / Blue-Green** is a release strategy, not Zero Trust Architecture; lexical similarity does not establish a security dependency.
+- **Command and Query Responsibility Segregation** and **CQRS** are overlapping catalogue entries; the additional full-name record does not create a second independent integration dependency.
+- **Pipes and Filters** appears as both a general pipeline pattern and an Enterprise Integration Patterns entry. Select the exact record according to whether the intended concern is general processing composition or message-flow processing.
 - **Zero Downtime Deployment** is not Zero Trust Architecture. The shared word “zero” is not semantic evidence.
 - **Sidecar Proxy Mesh** is a service-mesh pattern, not a Data Mesh pattern.
 
 These exclusions are captured explicitly in the machine-readable map.
 
-## 6. Implications for the candidate backlog
+## 6. Candidate reconciliation findings
+
+The full AP record review supports two candidate consolidations. These are provisional inventory decisions, not canonical Blueprint admissions.
+
+### Application Modernisation and Legacy Transformation Architecture
+
+**Recommendation: retain Application Modernisation as the single candidate and merge Legacy Transformation Architecture into its scope.**
+
+Both candidates resolve to the same principal AP mechanisms: Strangler Fig and Anti-Corruption Layer. Their stated concerns also converge on incremental replacement, legacy/target coexistence, data migration, cutover, rollback, operational transition and retirement. The current evidence does not establish a distinct target-state composition for a separate Legacy Transformation Blueprint.
+
+The consolidated Application Modernisation candidate should cover:
+- target application and service architecture;
+- legacy-to-target coexistence and boundary protection;
+- migration and data transition strategies;
+- incremental replacement and routing transition;
+- cutover, rollback, decommissioning and operational handover.
+
+Retain `BLU-CAND-046` as a traceable research identifier with disposition `merge-review` and merge target `BLU-CAND-022`. Reopen it only if a materially different, reusable target state is evidenced beyond application modernisation.
+
+### Integration Hub Reference Model and Enterprise Systems Integration
+
+**Recommendation: consolidate the legacy Integration Hub Reference Model into Enterprise Systems Integration.**
+
+The hub candidate's identified patterns (API Gateway, Saga and Transaction Outbox) are already part of the broader Enterprise Systems Integration concern set. They do not establish an independent reference model or complete integration-platform architecture. An integration hub is better treated as a possible topology/deployment view or platform realisation within the broader integration Blueprint.
+
+Retain `BLU-LEG-057` for traceability with disposition `merge-review` and merge target `BLU-CAND-021`. Reopen it as a separate candidate only if a distinct integration-platform product architecture is defined with its own target boundary, platform capabilities, ownership, lifecycle, tenancy/security model and operational responsibilities.
+
+### Effect on candidate inventory
+
+- Candidate count remains 58; no candidate is silently deleted.
+- `BLU-CAND-022` remains `retain`, with expanded scope covering application modernisation and its transition architecture.
+- `BLU-CAND-046` changes to `merge-review` into `BLU-CAND-022`.
+- `BLU-LEG-057` changes to `merge-review` into `BLU-CAND-021`.
+- No canonical BLU record is created, and no AP record is changed.
+
+## 7. Implications for the candidate backlog
 
 1. Enterprise Systems Integration is the strongest candidate for a pilot Blueprint assessment. Before pilot admission, complete the remaining 21 AP record reviews and define the bounded scope, contexts, integration flows, non-functional requirements and governance views.
 2. Application Modernisation and Legacy Transformation overlap materially. Their common Strangler Fig and Anti-Corruption Layer associations strengthen the case for comparing them as one blueprint with a transition view, or two candidates only if their target-state scopes differ.
@@ -95,7 +133,7 @@ These exclusions are captured explicitly in the machine-readable map.
 5. Identity and Access, Multi-Agent Systems and Cloud Architecture are not ready for pilot selection on pattern coverage alone.
 6. The 85-record catalogue index contains no Data Mesh-specific AP entry identified in the initial inventory; the remaining 21 entity files still require review. This is not grounds to substitute an unrelated mesh pattern.
 
-## 7. Catalogue coverage observation
+## 8. Catalogue coverage observation
 
 The current canonical AP corpus is materially weighted toward microservices, distributed systems, integration and cloud-native concerns. The Blueprint candidate inventory is much broader: operating models, business architecture, data, security, AI/agentic, transformation and industry architecture.
 
@@ -106,7 +144,7 @@ This mismatch has two consequences:
 
 A Blueprint may reference non-AP authorities and domain assets. Its defining BLU → AP composition should nevertheless remain truthful and must not be padded with unrelated patterns to satisfy a numeric threshold.
 
-## 8. Next sequence
+## 9. Next sequence
 
 1. Complete the entity-file review of the remaining 25 canonical AP records and confirm whether any alter the Enterprise Systems Integration coverage assessment.
 2. Compare Application Modernisation with Legacy Transformation and decide whether one is a variant/transition view of the other.
@@ -114,7 +152,7 @@ A Blueprint may reference non-AP authorities and domain assets. Its defining BLU
 4. Identify genuine pattern-catalogue gaps separately from Blueprint-specific architecture content.
 5. Only then select a pilot and define the BLU composition and record template.
 
-## 9. Sources
+## 10. Sources
 
 - [Architecture Pattern catalogue index](https://github.com/technehub-labs/dea-catalog-patterns/blob/main/CATALOG.yaml) — snapshot SHA recorded in the YAML.
 - [API Gateway](https://github.com/technehub-labs/dea-catalog-patterns/blob/main/entities/v1-alpha/a/api-gateway-v4yvt8/dea-architecture-pattern-api-gateway-v4yvt8.yaml).
