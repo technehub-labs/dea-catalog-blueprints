@@ -1,0 +1,204 @@
+blueprint_admission_model:
+  schema_version: "0.1.0"
+  status: "research-proposal"
+  normative: false
+  lifecycle_authority:
+    repository: "technehub-labs/dea-architecture-framework"
+    path: "model/opendeam-model.yaml"
+    ref: "v0.4.0"
+    version: "0.4.0"
+    ordered_states:
+      - "proposed"
+      - "planned"
+      - "scaffold"
+      - "existing"
+      - "deprecated"
+      - "retired"
+    forward_transition_policy: "PR and patch version bump"
+    backward_transition_or_retirement_policy: "ADR and minor version bump"
+  independent_state_axes:
+    lifecycle:
+      describes: "Maturity of the catalogue asset under the pinned metamodel."
+      controlled_by: "OpenDEAM root model and catalogue release governance."
+    record_review:
+      describes: "Review disposition for a particular record version."
+      status: "proposed-vocabulary"
+      values:
+        - "not-submitted"
+        - "in-review"
+        - "changes-requested"
+        - "accepted"
+        - "rejected"
+      requires_governance_reconciliation: true
+    source_reference_verification:
+      describes: "Whether a typed external reference resolves to the intended source record and immutable source snapshot."
+      status: "proposed-vocabulary"
+      values:
+        - "verified"
+        - "unverified"
+        - "unresolved"
+        - "not-applicable"
+        - "deferred"
+    source_approval:
+      describes: "Approval state assigned by the owning source catalogue."
+      copied_from_source: true
+      must_not_be_inferred: true
+  lifecycle_interpretation:
+    proposed:
+      meaning: "The Blueprint entity or candidate is proposed for catalogue treatment; it is not an admitted reusable asset."
+      canonical_record_expected: false
+    planned:
+      meaning: "The catalogue entity/repository is planned; record-system infrastructure may exist, but canonical Blueprint admission is not yet authorised."
+      canonical_record_expected: false
+    scaffold:
+      meaning: "The repository and required record structure are established and conformant; the catalogue is ready for governed record authoring."
+      canonical_record_expected: false
+    existing:
+      meaning: "The Blueprint catalogue is populated with conformant, governed canonical records."
+      canonical_record_expected: true
+    deprecated:
+      meaning: "The catalogue or record is retained for continuity but should not be selected for new use."
+      canonical_record_expected: "existing record retained with replacement guidance where applicable"
+    retired:
+      meaning: "The catalogue or record is no longer maintained or recommended; identity and historical traceability are retained."
+      canonical_record_expected: "historical record retained according to repository policy"
+  gates:
+    - id: "A1"
+      name: "Entity qualification"
+      required_for: "scaffold"
+      criteria:
+        - "A coherent reusable target-state design is demonstrated."
+        - "The candidate is not merely an individual Architecture Pattern, product selection, implementation, framework or domain catalogue."
+        - "The design is composed of at least one canonical Architecture Pattern before canonical record admission."
+    - id: "A2"
+      name: "Scope and authority boundaries"
+      required_for: "scaffold"
+      criteria:
+        - "Purpose, scope, exclusions, context and ownership boundaries are explicit."
+        - "Source-owned domain definitions remain in their owning catalogues."
+        - "The Blueprint's role is composition and target-state synthesis."
+    - id: "A3"
+      name: "Reusable applicability"
+      required_for: "scaffold"
+      criteria:
+        - "Applicability across more than one implementation or adopter context is demonstrated."
+        - "Assumptions, constraints, preconditions, tailoring points and exclusions are documented."
+    - id: "A4"
+      name: "Record contract and schema"
+      required_for: "scaffold"
+      criteria:
+        - "The record profile is approved and reconciled with the exact schema compatible with pinned OpenDEAM v0.4.0."
+        - "Identity, composition, reference, evidence and governance structures validate."
+        - "No conflicting lifecycle vocabulary is introduced."
+    - id: "A5"
+      name: "Composition verification"
+      required_for: "existing"
+      criteria:
+        - "At least one exact canonical Architecture Pattern is selected."
+        - "Every selected pattern has a composition rationale and scenario/view applicability."
+        - "Provisional dependency associations are not treated as mandatory composition rules."
+    - id: "A6"
+      name: "Typed authority references"
+      required_for: "existing"
+      criteria:
+        - "Relevant external records are typed and exact-ID referenced."
+        - "Source repository and immutable source pin are recorded."
+        - "Source lifecycle, source approval and local reference verification remain separate."
+        - "Material unresolved references are resolved or covered by approved, time-bounded deferral."
+    - id: "A7"
+      name: "Scenario and view evidence"
+      required_for: "existing"
+      criteria:
+        - "Concrete adopter scenarios are evidenced."
+        - "Applicable architecture views are complete and traceable to scenarios and decisions."
+        - "The view set is tailored to the Blueprint rather than blindly copied from another domain."
+    - id: "A8"
+      name: "Stakeholder and operational evidence"
+      required_for: "existing"
+      criteria:
+        - "Affected business, architecture, service/operations and governance stakeholders are represented."
+        - "Measured NFRs and operational acceptance conditions are documented."
+        - "Security, privacy, information classification, controls, resilience and recovery are assessed."
+    - id: "A9"
+      name: "Governance and independent review"
+      required_for: "existing"
+      criteria:
+        - "Accountable owner, maintenance owner and approver roles are explicit."
+        - "Independent domain and cross-functional review is recorded."
+        - "Exceptions and deferrals have owners, expiry/review dates and risk acceptance."
+    - id: "A10"
+      name: "Conformance and release"
+      required_for: "existing"
+      criteria:
+        - "Entity-system, authorship and allocation checks pass."
+        - "Schema/profile, reference integrity and source-pin checks pass."
+        - "Documentation, evidence and release metadata are complete."
+        - "The lifecycle transition follows the pinned model and repository governance."
+  transition_rules:
+    - from: "planned"
+      to: "scaffold"
+      requires:
+        - "A1"
+        - "A2"
+        - "A3"
+        - "A4"
+        - "Repository record-system scaffold and conformance checks"
+      note: "Does not admit canonical Blueprint records."
+    - from: "scaffold"
+      to: "existing"
+      requires:
+        - "A5"
+        - "A6"
+        - "A7"
+        - "A8"
+        - "A9"
+        - "A10"
+      note: "Requires at least one conformant, governed canonical Blueprint record."
+    - from: "existing"
+      to: "deprecated"
+      requires:
+        - "Approved deprecation rationale"
+        - "Impact and replacement assessment"
+        - "Forward-use guidance"
+      note: "Confirm exact model transition governance; retirement/backward transitions require ADR under pinned model."
+    - from: "deprecated"
+      to: "retired"
+      requires:
+        - "ADR and minor version bump"
+        - "Historical traceability and consumer impact assessment"
+  blocking_conformance_findings:
+    - id: "BCF-01"
+      issue: "Current dea-metamodel/main Blueprint schema reports metamodel_version 1.0.0 and lifecycle values that differ from pinned OpenDEAM v0.4.0."
+      resolution: "Locate or publish the exact Blueprint schema compatible with the pinned root model; do not adopt main-branch schema by assumption."
+      blocks:
+        - "Normative schema adoption"
+        - "Canonical Blueprint admission"
+    - id: "BCF-02"
+      issue: "Approval and review vocabulary for Blueprint record versions has not been reconciled with existing repository and org-wide governance standards."
+      resolution: "Identify the authoritative approval vocabulary and map the proposed review states before implementing validation."
+      blocks:
+        - "Normative approval-state validation"
+    - id: "BCF-03"
+      issue: "The candidate evidence base does not yet include concrete adopter and stakeholder validation."
+      resolution: "Complete stakeholder evidence and validate the ESI view model against a real or anonymised adopter context."
+      blocks:
+        - "ESI canonical record admission"
+  pilot_readiness:
+    candidate_id: "BLU-CAND-021"
+    candidate_name: "Enterprise Systems Integration"
+    current_state: "research"
+    canonical_record_created: false
+    repository_lifecycle_status: "planned"
+    eligible_for_scaffold_transition: false
+    eligible_for_existing_transition: false
+    minimum_initial_scenarios:
+      - "ESI-S01"
+      - "ESI-S02"
+      - "ESI-S06"
+    reason: "External authority mapping is substantially established, but record schema compatibility, adopter evidence, stakeholder validation, AP selection and operational acceptance remain open."
+  explicit_constraints:
+    - "Do not add lifecycle values outside the pinned OpenDEAM lifecycle."
+    - "Do not treat record review acceptance as lifecycle promotion."
+    - "Do not infer source approval from source lifecycle or catalogue population."
+    - "Do not create canonical BLU records during this research tranche."
+    - "Do not change metamodel-pointer.yaml in this tranche."
