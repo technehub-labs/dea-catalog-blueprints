@@ -69,7 +69,7 @@ Enterprise Semantic Architecture is not a BLU candidate: ESA is the owning disci
 
 ### Application, integration and technology
 
-Enterprise Systems Integration is a strong candidate for detailed qualification. The legacy Integration Hub Reference Model should be reconciled with it rather than admitted as a second overlapping record. Cloud and Hybrid Cloud require a consolidation test. Platform Architecture, Enterprise Application Architecture and Enterprise Technology Architecture are too broad until their target state and intended reuse context are bounded.
+Enterprise Systems Integration is a strong candidate for detailed qualification. The legacy Integration Hub Reference Model is provisionally consolidated into it as a possible integration-platform topology/deployment view, not a separate reference-model Blueprint. Application Modernisation and Legacy Transformation Architecture are also provisionally consolidated because their pattern dependencies and transition concerns materially overlap. Cloud and Hybrid Cloud require a consolidation test. Platform Architecture, Enterprise Application Architecture and Enterprise Technology Architecture are too broad until their target state and intended reuse context are bounded.
 
 ### Security, trust and agentic systems
 
@@ -84,10 +84,21 @@ Sector labels alone do not establish reusable blueprints. Telecom, banking, heal
 | Legacy candidate | Initial direction | Required decision |
 |---|---|---|
 | Digital Platform Reference Architecture | Boundary review | Compare against DERA's synthesis role. Retain only if it can be reframed as a bounded Digital Platform Blueprint with explicit target state and pattern composition. |
-| Integration Hub Reference Model | Rename review | Assess as Enterprise Integration or Integration Platform Blueprint; do not preserve “reference model” as an automatic canonical title. |
+| Integration Hub Reference Model (`BLU-LEG-057`) | Merge-review into Enterprise Systems Integration (`BLU-CAND-021`) | Retain as a possible integration-platform topology/deployment view; reopen separately only if a distinct platform product architecture, ownership, lifecycle and operational boundary are evidenced. |
 | Data Mesh Reference Model | Rename review | Assess as Data Mesh Architecture Blueprint; verify its target state and pattern composition against Enterprise Data Architecture. |
 
-## 7. Evidence and dependency controls
+## 7. Focused candidate reconciliation outcomes
+
+The AP record-level review provides additional evidence for two candidate consolidations:
+
+| Candidate being reconciled | Retained candidate | Provisional disposition | Rationale |
+|---|---|---|---|
+| Legacy Transformation Architecture (`BLU-CAND-046`) | Application Modernisation (`BLU-CAND-022`) | `merge-review` into `BLU-CAND-022` | Same principal APs (Strangler Fig and Anti-Corruption Layer) and overlapping migration, coexistence, cutover, rollback and retirement concerns. No distinct reusable target state established. |
+| Integration Hub Reference Model (`BLU-LEG-057`) | Enterprise Systems Integration (`BLU-CAND-021`) | `merge-review` into `BLU-CAND-021` | API Gateway, Saga and Transaction Outbox are integration mechanisms, not evidence of a separate integration-hub reference architecture. Treat the hub as a possible platform topology/deployment view unless a distinct platform product architecture is evidenced. |
+
+Candidate identifiers remain in the inventory for traceability; the candidate count remains 58. These are not canonical admission decisions. Reopen either candidate only when evidence establishes a materially distinct reusable target state and ownership boundary.
+
+## 8. Evidence and dependency controls
 
 The next qualification pass must add, for each retained candidate:
 
@@ -101,15 +112,15 @@ The next qualification pass must add, for each retained candidate:
 
 No candidate should be promoted to a canonical BLU solely because the corresponding APs exist. Pattern availability is necessary input, not proof that a coherent blueprint exists.
 
-## 8. Recommended next sequence
+## 9. Recommended next sequence
 
-1. Confirm or revise the provisional candidate dispositions in this register.
-2. For the retain and merge-review candidates, perform record-level AP matching and capture exact AP IDs.
-3. Inspect relevant domain catalogues and ESA sector/pattern assets for specific overlap, recording exact references where accessible.
-4. Select a small pilot set only after evidence and dependencies are verified.
-5. Define the BLU record schema/template and lifecycle gates before authoring canonical records.
+1. Define the bounded Enterprise Systems Integration pilot scope and intended adopter contexts.
+2. Inspect relevant domain catalogues and semantic authorities for exact contract, information, identity and governance references.
+3. Resolve duplicate/overlapping AP records through the Architecture Patterns catalogue's own governance process.
+4. Define the BLU record schema/template and lifecycle gates before authoring canonical records.
+5. Admit a pilot only after its target state, exact AP composition, contextual views, decisions, evidence and ownership are reviewed.
 
-## 9. Source snapshots and limitations
+## 10. Source snapshots and limitations
 
 - Blueprint identity and allocation: [metamodel-pointer.yaml](../../metamodel-pointer.yaml), pinned to OpenDEAM v0.4.0.
 - Candidate source: [Issue #1](https://github.com/technehub-labs/dea-catalog-blueprints/issues/1).
