@@ -1,0 +1,226 @@
+blueprint_catalogue_profile:
+  profile_id: "dea:blueprint-catalogue-profile"
+  profile_version: "0.1.0"
+  status: "research-proposal"
+  normative: false
+  activation: "blocked"
+  schema_dialect: "http://json-schema.org/draft-07/schema#"
+
+  authorities:
+    allocation:
+      repository: "technehub-labs/dea-architecture-framework"
+      path: "model/opendeam-model.yaml"
+      ref: "v0.4.0"
+      version: "0.4.0"
+      purpose: "Repository allocation and BLU-to-AP cardinality"
+    metamodel:
+      repository: "technehub-labs/dea-metamodel"
+      inspected_version: "1.0.0"
+      manifest_status: "draft"
+      immutable_ref: "8da4ebf96f9855a1a1571952f225aaba36951183"
+      blueprint_schema:
+        path: "schemas/entities/blueprint.json"
+        blob_sha: "30952d393a01afc91ef327f4c34433d6c603c31c"
+        status: "blocked-upstream-defect"
+        issue: "https://github.com/technehub-labs/dea-metamodel/issues/221"
+      entity_base_schema:
+        path: "schemas/entities/entity.json"
+        blob_sha: "0bf6fafd7d2fb536f0ef08f953592443d5288193"
+        status: "transitive-reference-required-by-metadata-schema"
+      relationship_schema:
+        path: "schemas/relationships/relationship-instance.json"
+        blob_sha: "fbe116255bf108c47f90c7aa941d68af1175cbfa"
+      lifecycle_vocabulary:
+        path: "metamodel/vocabularies/lifecycle.yaml"
+        ref: "06a33d06c3d36d2864231797097645e71e958d25"
+        blob_sha: "ad361f0a41ca91aba5487cb05cc56fe45ea6e98f"
+        version: "0.9.0"
+
+  identity:
+    inherited_required_fields:
+      - "id"
+      - "name"
+      - "type"
+      - "version"
+      - "domain"
+      - "abstraction_level"
+    type_const: "Blueprint"
+    catalogue_required:
+      - "lifecycle_status"
+    canonical_id_assigned_only_at_admission: true
+    research_candidate_ids_are_not_canonical: true
+
+  lifecycle:
+    required: true
+    authority: "OpenDEA Metamodel lifecycle vocabulary"
+    allowed_values:
+      - "proposed"
+      - "planned"
+      - "active"
+      - "deprecated"
+      - "retired"
+    approval_is_separate: true
+    review_status_enum_introduced: false
+
+  content_contract:
+    required:
+      - "purpose"
+      - "scope"
+      - "applicability"
+      - "intended_outcomes"
+      - "composition"
+      - "scenarios"
+      - "architecture_views"
+      - "decisions"
+      - "quality_and_operations"
+      - "evidence"
+      - "governance"
+      - "open_issues"
+    fields:
+      purpose:
+        type: "string"
+        min_length: 1
+      scope:
+        type: "string"
+        min_length: 1
+      included:
+        type: "array"
+        min_items: 1
+      excluded:
+        type: "array"
+      applicability:
+        type: "object"
+        required: ["intended_adopters", "contexts", "assumptions", "constraints", "preconditions"]
+      intended_outcomes:
+        type: "array"
+        min_items: 1
+      composition:
+        type: "object"
+        required: ["patterns"]
+        patterns:
+          min_items: 1
+          target_type: "ArchitecturePattern"
+          canonical_relationship_type: "composes"
+          direction: "source-to-target"
+          selected_pattern_roles:
+            - "direct-supporting"
+            - "conditional-supporting"
+          role_vocabulary_status: "proposed-profile-local"
+          rule: "Every selected pattern must resolve to a canonical AP and have a matching Blueprint-to-AP composes relationship."
+          mandatory_individual_patterns: false
+      scenarios:
+        type: "array"
+        min_items: 1
+        item_required: ["scenario_id", "name", "context", "actors_and_systems", "trigger", "flow", "expected_outcome", "failure_conditions", "evidence_ids", "view_ids", "decision_ids"]
+      architecture_views:
+        type: "array"
+        min_items: 1
+        item_required: ["view_id", "name", "purpose", "scope", "concerns", "artifact_uri", "status", "scenario_ids", "decision_ids", "owner"]
+      decisions:
+        type: "array"
+        min_items: 1
+        item_required: ["decision_id", "question", "context", "options", "selected_option", "rationale", "consequences", "trade_offs", "scenario_ids", "view_ids", "pattern_ids", "evidence_ids", "decision_owner", "decision_date"]
+      quality_and_operations:
+        type: "object"
+        required: ["quality_attributes", "measurable_targets", "failure_behaviour", "security_and_privacy", "information_classification", "control_mappings", "observability", "operational_ownership", "support_model", "continuity_and_recovery", "cost_and_capacity"]
+      evidence:
+        type: "array"
+        min_items: 1
+        item_required: ["evidence_id", "evidence_type", "supports", "source", "observed_or_collected_at", "scope", "confidence", "review_status"]
+        evidence_types: ["stakeholder", "operational", "architecture", "source-catalogue", "policy-control", "measurement", "test", "implementation"]
+        confidence_values: ["low", "medium", "high"]
+        review_values: ["unreviewed", "accepted", "challenged", "superseded", "withdrawn"]
+      governance:
+        type: "object"
+        required: ["accountable_owner", "domain_owner", "independent_reviewers", "approver_roles", "maintenance_owner", "review_cadence", "conformance_evidence"]
+      open_issues:
+        type: "array"
+        may_be_empty: true
+        item_required: ["issue_id", "description", "impact", "owner", "target_resolution", "proposed_disposition"]
+
+  composition_relationship:
+    canonical_relationship_schema: "schemas/relationships/relationship-instance.json"
+    source_id: "Blueprint canonical id"
+    target_id: "ArchitecturePattern canonical id"
+    relationship_type: "composes"
+    direction: "source-to-target"
+    minimum_targets: 1
+    selected_pattern_metadata_is_not_a_second_relationship_registry: true
+
+  typed_reference_contract:
+    required_fields:
+      - "entity_type"
+      - "entity_id"
+      - "repository"
+      - "source_pin"
+      - "verification_status"
+    source_pin:
+      format: "40-character immutable Git commit SHA"
+      mutable_branch_only: false
+      release_tag_must_resolve_to_commit: true
+    verification_status:
+      values: ["verified", "unverified", "unresolved", "not-applicable", "deferred"]
+      independent_of_source_lifecycle: true
+      independent_of_source_approval: true
+    optional_fields:
+      - "record_path"
+      - "source_lifecycle_status"
+      - "source_approval_status"
+      - "relationship"
+      - "last_verified_at"
+      - "evidence_ids"
+      - "unresolved_reason"
+      - "deferral"
+    initial_entity_type_examples:
+      - "ArchitecturePattern"
+      - "InformationSystemInterface"
+      - "API"
+      - "InformationSystemService"
+      - "InformationSystemFunction"
+      - "Event"
+      - "InformationAsset"
+      - "InformationClass"
+      - "Control"
+      - "Capability"
+      - "Process"
+      - "Service"
+      - "ReferenceArchitecture"
+    taxonomy_is_extensible: true
+    definitions_are_not_duplicated: true
+
+  validation_layers:
+    - id: "PROFILE-STRUCTURAL"
+      responsibility: "Upstream schema plus catalogue overlay"
+      automation: "JSON Schema Draft 7"
+    - id: "PROFILE-SEMANTIC"
+      responsibility: "Canonical IDs, source ownership, AP composition edges, typed references, source pins, local traceability"
+      automation: "Repository validator"
+    - id: "PROFILE-GOVERNANCE"
+      responsibility: "Evidence sufficiency, stakeholder representation, independent review, risk acceptance and approval"
+      automation: "Human review with machine-checkable completeness"
+
+  activation_gates:
+    - id: "P-G01"
+      requirement: "Upstream Blueprint schema version-pattern defect corrected in normative source and regenerated artifact."
+      status: "blocked"
+      evidence: "https://github.com/technehub-labs/dea-metamodel/issues/221"
+    - id: "P-G02"
+      requirement: "OpenDEA Metamodel release/authority status confirmed."
+      status: "blocked"
+    - id: "P-G03"
+      requirement: "Immutable dependency set activated with artifact identity checks."
+      status: "not-started"
+    - id: "P-G04"
+      requirement: "Profile vocabulary and mandatory fields approved."
+      status: "pending-review"
+    - id: "P-G05"
+      requirement: "Structural and semantic validators implemented with positive and negative fixtures."
+      status: "not-started"
+    - id: "P-G06"
+      requirement: "Repository governance approves profile activation and lifecycle transition."
+      status: "not-started"
+
+  repository_state:
+    allocation_status: "planned"
+    canonical_blueprint_records: 0
+    canonical_authoring_enabled: false
