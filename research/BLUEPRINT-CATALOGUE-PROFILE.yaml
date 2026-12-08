@@ -66,6 +66,8 @@ blueprint_catalogue_profile:
     required:
       - "purpose"
       - "scope"
+      - "included"
+      - "excluded"
       - "applicability"
       - "intended_outcomes"
       - "composition"
@@ -94,6 +96,11 @@ blueprint_catalogue_profile:
       intended_outcomes:
         type: "array"
         min_items: 1
+        item_required: ["outcome", "success_measure"]
+      external_catalogue_references:
+        type: "array"
+        required_when_relevant: true
+        item_contract: "typed_reference_contract"
       composition:
         type: "object"
         required: ["patterns"]
@@ -162,6 +169,26 @@ blueprint_catalogue_profile:
       values: ["verified", "unverified", "unresolved", "not-applicable", "deferred"]
       independent_of_source_lifecycle: true
       independent_of_source_approval: true
+    relationship_fields:
+      required:
+        - "predicate"
+        - "direction"
+      optional:
+        - "source_relationship_id"
+        - "source_relationship_status"
+        - "provenance_verification_status"
+      direction_value: "source-to-target"
+    deferral:
+      required_when_verification_status_is: "deferred"
+      status: "proposed-profile-local"
+      fields:
+        - "approval_reference"
+        - "authorising_role"
+        - "rationale"
+        - "scope"
+        - "review_condition"
+        - "approved_at"
+      note: "Approval authority and evidence format require governance confirmation; deferral never means the reference is verified."
     optional_fields:
       - "record_path"
       - "source_lifecycle_status"
