@@ -1,0 +1,222 @@
+pilot:
+  schema_version: "0.1.0"
+  status: "research-proposal"
+  candidate_id: "BLU-CAND-021"
+  candidate_name: "Enterprise Systems Integration"
+  reconciled_candidate_ids:
+    - "BLU-LEG-057"
+  canonical_entity_id: null
+  canonical_record_created: false
+  repository_status: "planned"
+  research_date: "2026-12-08"
+  purpose: "Qualify a bounded, reusable target-state architecture for interactions between independently governed enterprise systems."
+  proposition: >-
+    Describe how enterprise systems exchange commands, queries, events, files and other
+    information across defined trust and operational boundaries using context-selected
+    interaction styles and shared integration controls.
+  boundaries:
+    included:
+      - "System-to-system interaction across internal, partner, supplier, customer, SaaS and legacy boundaries."
+      - "Synchronous API request/response, query, command and mediated service invocation."
+      - "Asynchronous messaging, event publication/subscription, queues and asynchronous request/reply."
+      - "File, batch and large-object exchange as system-integration concerns."
+      - "Routing, transformation, validation, enrichment, filtering, aggregation, splitting and flow coordination."
+      - "Contract lifecycle, schema compatibility, identity propagation, authorisation, privacy, delivery, resilience, observability, audit and operations."
+      - "Logical integration-platform topology and deployment boundaries, including centralised, federated, domain-aligned and hybrid options."
+      - "Transition from point-to-point and legacy integration, platform ownership and lifecycle governance."
+    excluded:
+      - "Enterprise application portfolio and complete application architecture."
+      - "Canonical business capability, process, information asset, system function, service or organisational entity definitions."
+      - "Enterprise data platform, analytics, warehouse, lakehouse or master-data architecture."
+      - "Enterprise identity and access management, security architecture and cryptographic standards."
+      - "Formal enterprise ontology or semantic architecture discipline."
+      - "Vendor selection, product-specific configuration, procurement specification or implementation code."
+      - "Programme-specific API specifications, message schemas and interface contracts."
+      - "Complete enterprise operating model or DERA adoption and delivery method."
+  adopters:
+    - "Enterprise, domain, solution and integration architects"
+    - "Integration and platform product owners"
+    - "Application and service owners"
+    - "Security and information governance stakeholders"
+    - "Operations and service management teams"
+    - "Delivery and procurement teams"
+  applicability_contexts:
+    - "Brownfield integration consolidation"
+    - "API-led integration"
+    - "Event-driven integration"
+    - "Partner and ecosystem integration"
+    - "Hybrid and cloud integration"
+    - "Domain-aligned integration"
+    - "Legacy modernisation transition"
+  scenarios:
+    - id: "ESI-S01"
+      name: "Synchronous service interaction"
+      style: "synchronous-request-response"
+      decisions: ["contract", "mediation", "identity", "timeout", "rate-control", "failure-behaviour"]
+      evidence: ["context-diagram", "contract-inventory", "latency-and-availability-objectives", "identity-flow", "error-policy"]
+    - id: "ESI-S02"
+      name: "Asynchronous business event"
+      style: "event-publication-subscription"
+      decisions: ["event-ownership", "subscription", "schema-evolution", "delivery", "ordering", "replay", "consumer-isolation"]
+      evidence: ["event-catalogue-sample", "producer-consumer-responsibilities", "schema-policy", "delivery-and-replay-objectives"]
+    - id: "ESI-S03"
+      name: "Long-running cross-system process"
+      style: "orchestration-or-choreography"
+      decisions: ["coordination", "state-visibility", "timeout", "compensation", "reconciliation"]
+      evidence: ["process-context", "state-ownership", "failure-paths", "compensation-rules"]
+    - id: "ESI-S04"
+      name: "Legacy or partner mediation"
+      style: "mediated-boundary-integration"
+      decisions: ["adapter", "translation", "anti-corruption", "trust-zone", "partner-controls"]
+      evidence: ["trust-boundary-view", "mapping-ownership", "protocol-constraints", "partner-obligations", "audit-requirements"]
+    - id: "ESI-S05"
+      name: "Bulk or large-object transfer"
+      style: "file-batch-or-object-transfer"
+      decisions: ["transfer-mechanism", "integrity", "encryption", "resumability", "retention", "reconciliation"]
+      evidence: ["volume-profile", "transfer-contract", "integrity-controls", "retention-policy", "exception-process"]
+    - id: "ESI-S06"
+      name: "Resilience and operational recovery"
+      style: "cross-cutting-operational-scenario"
+      decisions: ["retry", "idempotency", "dead-letter", "back-pressure", "replay", "operational-ownership"]
+      evidence: ["failure-mode-analysis", "recovery-objectives", "runbooks", "alerting", "replay-authority", "incident-ownership"]
+  architecture_views:
+    - id: "ESI-V01"
+      name: "Context and system landscape"
+      required: true
+      concerns: ["participating-systems", "business-and-service-boundaries", "actors", "trust-boundaries", "scope", "system-ownership"]
+    - id: "ESI-V02"
+      name: "Interaction and flow topology"
+      required: true
+      concerns: ["synchronous-flows", "asynchronous-flows", "events", "file-and-bulk-flows", "producers", "consumers", "channels", "gateways", "brokers"]
+    - id: "ESI-V03"
+      name: "Contract and information exchange"
+      required: true
+      concerns: ["API-message-and-file-contracts", "schema-ownership", "versioning", "compatibility", "semantic-mapping", "data-classification", "information-authority"]
+    - id: "ESI-V04"
+      name: "Mediation and processing"
+      required: true
+      concerns: ["routing", "transformation", "validation", "enrichment", "filtering", "splitting-and-aggregation", "protocol-adaptation", "orchestration-and-choreography"]
+    - id: "ESI-V05"
+      name: "Trust, identity and protection"
+      required: true
+      concerns: ["trust-zones", "service-identity", "identity-propagation", "authentication", "authorisation", "secrets", "encryption", "privacy", "audit"]
+    - id: "ESI-V06"
+      name: "Reliability and quality attributes"
+      required: true
+      concerns: ["delivery-semantics", "ordering", "idempotency", "retry-and-replay", "dead-letter", "back-pressure", "timeouts", "throughput", "latency", "availability"]
+    - id: "ESI-V07"
+      name: "Deployment and platform topology"
+      required: true
+      concerns: ["logical-platform-capabilities", "runtime-placement", "network-zones", "connectivity", "tenancy", "control-and-data-planes", "shared-versus-domain-owned-services"]
+    - id: "ESI-V08"
+      name: "Operations and service management"
+      required: true
+      concerns: ["service-ownership", "SLOs-and-SLAs", "telemetry", "tracing", "logs", "alerting", "incident-and-change", "capacity", "cost", "support"]
+    - id: "ESI-V09"
+      name: "Governance and lifecycle"
+      required: true
+      concerns: ["decision-rights", "standards", "exceptions", "contract-onboarding", "version-and-deprecation", "platform-lifecycle", "partner-governance", "assurance"]
+    - id: "ESI-V10"
+      name: "Transition and evolution"
+      required: true
+      concerns: ["current-to-target-migration", "coexistence", "sequencing", "cutover", "rollback", "decommissioning", "adoption", "technical-debt-retirement"]
+  interaction_style_principles:
+    - style: "synchronous-request-response"
+      guidance: "Use when an immediate result is required and dependency latency and availability are acceptable; define temporal-coupling and timeout policies."
+    - style: "asynchronous-messaging"
+      guidance: "Use where temporal decoupling, buffering or independent processing is valuable; define delivery, ordering, duplicate, replay and eventual-consistency behaviour."
+    - style: "event-publication-subscription"
+      guidance: "Use to distribute owned facts or state changes to interested consumers; define event semantics, ownership and lifecycle."
+    - style: "orchestration"
+      guidance: "Use when a coordinating authority, central process state or explicit step and compensation control is required."
+    - style: "choreography"
+      guidance: "Use where autonomous participants react to events under clear ownership; require traceability and distributed process observability."
+    - style: "file-batch-or-object-transfer"
+      guidance: "Use where batch, partner, legacy or large-volume characteristics justify it; define integrity, encryption, retention, duplicate handling and reconciliation."
+    - style: "direct-system-connection"
+      guidance: "Allow for simple bounded cases; do not add shared middleware without material control or reuse value."
+  quality_attributes:
+    - "performance"
+    - "availability-and-resilience"
+    - "delivery-correctness"
+    - "security-and-privacy"
+    - "interoperability"
+    - "scalability"
+    - "operability"
+    - "maintainability-and-evolvability"
+    - "cost-and-sustainability"
+  pattern_composition:
+    source_candidate_id: "BLU-CAND-021"
+    source_map: "research/PATTERN-DEPENDENCY-MAP.yaml"
+    source_map_snapshot: "2026-12-08"
+    canonical_ap_records_reviewed: 85
+    provisional_association_count: 48
+    relationship_types: ["direct-supporting", "conditional-supporting"]
+    mandatory_pattern_ids: []
+    policy: "Associations are discovery evidence, not approved composition rules. Select patterns per scenario and view; verify exact source records before admission."
+    no_pattern_redefinition: true
+  external_authorities:
+    - authority: "Architecture Pattern catalogue"
+      repository: "technehub-labs/dea-catalog-patterns"
+      resolution_status: "catalogue-reviewed-exact-ids-in-research-map"
+      role: "Owns canonical AP records; the Blueprint references selected patterns."
+    - authority: "Information Asset catalogue"
+      repository: "technehub-labs/dea-catalog-information-assets"
+      resolution_status: "catalogue-present-exact-flow-assets-not-yet-selected"
+      role: "Owns canonical information asset records; select exact records for contracts, events, messages, logs and audit as relevant."
+    - authority: "System Function catalogue"
+      repository: "technehub-labs/dea-catalog-system-functions"
+      resolution_status: "repository-path-or-index-availability-unverified"
+      role: "Owns system-function records; verify repository and exact references before use."
+    - authority: "Business capability and process catalogues"
+      repository: "technehub-labs/dea-catalog-business-capabilities"
+      resolution_status: "catalogue-index-inspected-process-authority-not-yet-verified"
+      role: "Reference business outcomes and process context without redefining canonical entities."
+    - authority: "Enterprise Semantic Architecture and Ontology"
+      repository: "technehub-labs/dea-semantic-architecture; technehub-labs/dea-ontology"
+      resolution_status: "authoritative-assets-require-record-level-verification"
+      role: "Reference approved semantics and formal assertions; do not duplicate them."
+    - authority: "Identity, security and trust authorities"
+      repository: null
+      resolution_status: "not-yet-identified"
+      role: "Provide authoritative identity, security, privacy and policy controls; integration-specific propagation points are described in this Blueprint."
+    - authority: "Reference Architecture"
+      repository: "technehub-labs/dea-catalog-reference-architecture"
+      resolution_status: "boundary-established"
+      role: "Provides framework-level synthesis and adoption guidance; does not own general BLU records."
+  acceptance_gates:
+    - id: "G1"
+      name: "Boundary"
+      criterion: "A reusable integration target-state composition is demonstrated; it is not merely a product selection or general enterprise reference architecture."
+    - id: "G2"
+      name: "Context"
+      criterion: "System boundaries, owners, trust zones and intended outcomes are explicit."
+    - id: "G3"
+      name: "Scenarios"
+      criterion: "Representative interaction scenarios expose the design decisions and failure conditions addressed."
+    - id: "G4"
+      name: "Views"
+      criterion: "Applicable views are complete, consistent and traceable to scenarios."
+    - id: "G5"
+      name: "Composition"
+      criterion: "Every selected AP is canonical, exact-ID referenced, contextually justified and optional unless a separately approved rule establishes otherwise."
+    - id: "G6"
+      name: "Authority"
+      criterion: "Domain, information, identity, security and semantic references are verified or explicitly recorded as unresolved."
+    - id: "G7"
+      name: "Quality and operations"
+      criterion: "Quality targets, failure handling, observability, ownership and operational acceptance evidence are defined."
+    - id: "G8"
+      name: "Reuse"
+      criterion: "Applicability, exclusions, tailoring points and reusable value are demonstrated beyond one implementation."
+    - id: "G9"
+      name: "Governance"
+      criterion: "Owner, reviewer, provenance, lifecycle and maintenance responsibilities are agreed."
+  open_evidence:
+    - "Verify exact system-function catalogue location, index and canonical system-function references."
+    - "Select exact information asset IDs for integration contracts, events, messages, integration logs and audit records where applicable."
+    - "Identify authoritative identity, security, privacy and policy repositories and applicable records."
+    - "Verify approved semantic and contract-governance references."
+    - "Validate the ten-view model against at least one real or anonymised enterprise integration context."
+    - "Obtain architecture, security, information governance and operations review evidence."
+  admission_rule: "Passing pilot gates permits consideration for canonical Blueprint admission; it does not itself create or approve a canonical BLU record."
