@@ -214,8 +214,7 @@ mapping:
     - candidate_id: "BLU-LEG-058"
       candidate_name: "Data Mesh Reference Model"
       coverage_status: "no-direct-pattern-coverage"
-      associations:
-        []
+      associations: []
       gap: "The current canonical AP index has no directly matching Data Mesh pattern among the 85 ArchitecturePattern entries. Sidecar Proxy Mesh is a service-mesh pattern and must not be treated as Data Mesh."
   exclusions_and_false_positives:
     - candidate_id: "BLU-CAND-004"
