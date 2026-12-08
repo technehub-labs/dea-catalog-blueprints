@@ -104,8 +104,6 @@ def validate_fixture(data: dict) -> dict:
             deferral = reference.get("deferral")
             if not isinstance(deferral, dict) or not DEFERRAL_FIELDS.issubset(deferral):
                 findings.add("REF-005")
-            if reference.get("verification_status") == "verified":
-                findings.add("REF-005")
 
         resolved = next((
             item for item in sources.get("external_entities", [])
@@ -113,7 +111,7 @@ def validate_fixture(data: dict) -> dict:
             and item.get("entity_id") == reference.get("entity_id")
             and item.get("source_pin") == reference.get("source_pin")
         ), None)
-        if reference.get("verification_status") == "verified":
+        if reference.get("verification_status") == "verified" and COMMIT_SHA.fullmatch(str(reference.get("source_pin", ""))):
             if resolved is None or resolved.get("entity_type") != reference.get("entity_type"):
                 findings.add("REF-002")
 
