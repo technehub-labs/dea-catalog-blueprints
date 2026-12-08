@@ -11,8 +11,8 @@ mapping:
   catalog_scope:
     total_canonical_entities: 2282
     canonical_architecture_pattern_records: 85
-    record_level_reviewed: 60
-    record_level_not_yet_reviewed: 25
+    record_level_reviewed: 64
+    record_level_not_yet_reviewed: 21
     note: "The overall catalogue entity count is not the Architecture Pattern count. Mapping is restricted to entries typed ArchitecturePattern and state canonical."
   relationship_semantics:
     direct-supporting: "The inspected AP addresses a material design concern in the candidate; not automatically mandatory."
@@ -376,6 +376,30 @@ mapping:
     - id: "dea:architecture-pattern-service-discovery-server-side-discovery-6s5y5w"
       name: "Service Discovery / Server-Side Discovery"
       path: "entities/v1-alpha/s/service-discovery-server-side-discovery-6s5y5w/dea-architecture-pattern-service-discovery-server-side-discovery-6s5y5w.yaml"
+      type: "ArchitecturePattern"
+      state: "canonical"
+      version: "0.1.0"
+    - id: "dea:architecture-pattern-circuit-breaker-microservices-yw4xey"
+      name: "Circuit Breaker (microservices)"
+      path: "entities/v1-alpha/c/circuit-breaker-microservices-yw4xey/dea-architecture-pattern-circuit-breaker-microservices-yw4xey.yaml"
+      type: "ArchitecturePattern"
+      state: "canonical"
+      version: "0.1.0"
+    - id: "dea:architecture-pattern-competing-consumers-tz27t7"
+      name: "Competing Consumers"
+      path: "entities/v1-alpha/c/competing-consumers-tz27t7/dea-architecture-pattern-competing-consumers-tz27t7.yaml"
+      type: "ArchitecturePattern"
+      state: "canonical"
+      version: "0.1.0"
+    - id: "dea:architecture-pattern-health-check-api-d3s4jv"
+      name: "Health Check API"
+      path: "entities/v1-alpha/h/health-check-api-d3s4jv/dea-architecture-pattern-health-check-api-d3s4jv.yaml"
+      type: "ArchitecturePattern"
+      state: "canonical"
+      version: "0.1.0"
+    - id: "dea:architecture-pattern-health-endpoint-monitoring-yghaqv"
+      name: "Health Endpoint Monitoring"
+      path: "entities/v1-alpha/h/health-endpoint-monitoring-yghaqv/dea-architecture-pattern-health-endpoint-monitoring-yghaqv.yaml"
       type: "ArchitecturePattern"
       state: "canonical"
       version: "0.1.0"
