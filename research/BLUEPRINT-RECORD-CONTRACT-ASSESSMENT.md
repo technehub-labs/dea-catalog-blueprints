@@ -56,16 +56,32 @@ states_ordered: [proposed, planned, scaffold, existing, deprecated, retired]
 
 Forward transitions require a PR and patch version bump. Backward transitions or retirement require an ADR and minor version bump. The catalogue must not invent a competing lifecycle vocabulary.
 
-### 2.2 Schema-version discrepancy requiring resolution
+### 2.2 Distinct model and schema authorities
 
-The current `dea-metamodel/main` Blueprint JSON Schema identifies `metamodel_version: 1.0.0` and enumerates lifecycle values `proposed`, `planned`, `active`, `deprecated`, and `retired`. That is not the lifecycle vocabulary in the repository's pinned OpenDEAM v0.4.0 root model, which includes `scaffold` and `existing`.
+The repository consumes two related but independently versioned authorities:
 
-The schema on `main` is not evidence of the exact schema artifact compatible with this repository's pinned model. This research therefore:
+1. **OpenDEAM architecture model:** `technehub-labs/dea-architecture-framework/model/opendeam-model.yaml`, pinned by `metamodel-pointer.yaml` to v0.4.0. This governs the Blueprint entity allocation, including `status: planned`, and the structural BLU-to-AP composition relationship.
+2. **OpenDEA semantic metamodel:** `technehub-labs/dea-metamodel`, normative metamodel version 1.0.0. Its generated Blueprint JSON Schema and lifecycle vocabulary govern the shape and lifecycle of individual Blueprint records.
 
-- treats the pinned root model v0.4.0 as the allocation and lifecycle authority for this repository;
-- does not copy the newer schema's lifecycle enumeration into the proposed profile;
-- records exact-version schema resolution and compatibility verification as a blocking conformance task before canonical record admission; and
-- does not modify `metamodel-pointer.yaml` or claim that this proposal is already validated by the metamodel schema.
+These version numbers are not competing versions of one artifact. The OpenDEAM root-model pin does not pin the OpenDEA metamodel schema. The current Blueprint schema identifies `metamodel_version: 1.0.0`; its `lifecycle_status` enum is `proposed`, `planned`, `active`, `deprecated`, `retired`, consistent with the base lifecycle vocabulary 0.9.0. The schema's latest identified file commit is `8da4ebf96f9855a1a1571952f225aaba36951183`; the lifecycle vocabulary's latest identified file commit is `06a33d06c3d36d2864231797097645e71e958d25`.
+
+There are three distinct lifecycle fields to preserve:
+
+| Authority | Field | Current value | Meaning |
+|---|---|---|---|
+| OpenDEAM v0.4.0 root model | Blueprint entity `status` | `planned` | Allocation maturity in the architecture model |
+| OpenDEA Metamodel 1.0.0 registry | Blueprint entity `lifecycle` | `scaffold` | Maturity of the metamodel entity definition |
+| OpenDEA Blueprint JSON Schema | Record `lifecycle_status` | No record exists yet | Lifecycle of each individual Blueprint record |
+
+The first two values describe model authorities; neither is the lifecycle of a future Blueprint record. The third is the record-level lifecycle and follows the metamodel vocabulary.
+
+The current generated schema has additional implementation concerns: `lifecycle_status` is declared but not required; `relationships` is optional; the schema does not enforce the root-model BLU-to-AP minimum cardinality; and the `version.pattern` appears over-escaped. These must be handled through upstream schema correction and/or a catalogue-specific profile overlay, not by silently editing the generated metamodel artifact.
+
+### 2.3 Schema pinning and catalogue profile
+
+The existing `metamodel-pointer.yaml` pins OpenDEAM v0.4.0 but does not pin the OpenDEA Metamodel 1.0.0 schema artifact. A second immutable dependency declaration is therefore required, or the existing pointer must be extended under a governed change, to identify the metamodel version, schema commit and lifecycle vocabulary version independently.
+
+The Blueprint catalogue profile may strengthen the upstream record schema (for example, requiring `lifecycle_status` and enforcing at least one typed `composes` relationship to an ArchitecturePattern). It must not redefine upstream semantics or alter generated schemas in this repository. A profile overlay and semantic validator should be versioned and tested independently.
 
 ### 2.3 What belongs in the catalogue profile
 
@@ -214,17 +230,17 @@ The profile should support other blueprint domains without forcing the ESI-speci
 
 ## 9. Lifecycle and approval are separate axes
 
-The catalogue lifecycle is governed by the pinned OpenDEAM lifecycle vocabulary. It describes the maturity of the catalogue asset.
+The catalogue must preserve the three model/record lifecycle axes established above:
 
-A separate review/approval state describes the governance decision for a specific record version. The proposed approval values are research-only and must be reconciled with the repository's existing governance vocabulary before adoption. They must not be added to `lifecycle_status`.
+- OpenDEAM allocation `entity.status`: currently `planned`, from the pinned v0.4.0 root model.
+- OpenDEA metamodel entity `lifecycle`: currently `scaffold`, from the normative Metamodel 1.0.0 registry.
+- Individual Blueprint record `lifecycle_status`: when records exist, use `proposed`, `planned`, `active`, `deprecated`, or `retired`, from the Metamodel 1.0.0 lifecycle vocabulary.
 
-The recommended separation is:
+Do not use `scaffold` or `existing` as individual record lifecycle values. Do not interpret the metamodel entity's `scaffold` lifecycle as permission to promote the catalogue allocation from `planned`.
 
-- lifecycle: `proposed`, `planned`, `scaffold`, `existing`, `deprecated`, `retired`;
-- record review: `not-submitted`, `in-review`, `changes-requested`, `accepted`, `rejected`;
-- approval evidence: approver role, decision, date, record version, scope and decision reference.
+The upstream Blueprint schema currently does not require `lifecycle_status`. The catalogue profile should require it for admitted records, subject to profile approval and validation against the pinned schema. The upstream schema's `relationships` array is also optional; the catalogue profile and semantic validator must enforce at least one canonical `composes` relationship to an ArchitecturePattern for each admitted Blueprint, consistent with the OpenDEAM BLU-to-AP composition cardinality.
 
-An `accepted` review state is not a lifecycle state. A record must not become `existing` solely because a PR merged or a reviewer accepted the documentation. The lifecycle transition must satisfy the model and catalogue's own transition policy.
+Record review/approval is a separate governance concern. The proposed review states in the earlier draft are not adopted: no new approval vocabulary or serialized approval field should be introduced until the authoritative governance standard is identified. Source lifecycle, source approval and local reference verification remain independently represented.
 
 ## 10. Admission gates
 
