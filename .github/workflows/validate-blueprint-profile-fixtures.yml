@@ -1,0 +1,25 @@
+name: validate-blueprint-profile-fixtures
+
+# Research-only V2/V3 semantic fixture mechanics. This workflow does not
+# validate the upstream Blueprint schema or author canonical Blueprint records.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  synthetic-fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v4
+        with:
+          python-version: "3.12"
+
+      - name: Run synthetic fixture matrix
+        run: python3 scripts/check_blueprint_profile_fixtures.py
+
+      - name: Run fixture unit tests
+        run: python3 -m unittest discover -s tests -p "test_blueprint_profile_fixtures.py" -v
