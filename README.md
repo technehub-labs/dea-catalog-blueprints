@@ -253,6 +253,15 @@ The initial candidate taxonomy is maintained as a research register, not as a li
 
 Candidate dispositions are provisional. A `retain` decision means only that a candidate should proceed to evidence and dependency qualification; it does not create a canonical BLU record. Exact Architecture Pattern dependencies must be resolved to canonical AP identifiers before any candidate is admitted.
 
+## 14. Architecture Pattern dependency assessment
+
+The initial pattern dependency review is maintained separately from the candidate register:
+
+- [Pattern dependency map](./research/PATTERN-DEPENDENCY-MAP.yaml) — exact canonical AP identifiers, candidate associations, coverage status and false-positive exclusions.
+- [Pattern dependency assessment](./research/PATTERN-DEPENDENCY-ASSESSMENT.md) — catalogue coverage findings, candidate implications and next qualification steps.
+
+These are provisional research associations, not approved BLU compositions. The map distinguishes direct-supporting from conditional-supporting patterns and records cases where the current AP catalogue does not provide sufficient coverage. A pattern's existence does not by itself qualify a Blueprint.
+
 ## License
 
 Apache 2.0 — see [LICENSE](./LICENSE) and [NOTICE](./NOTICE).
