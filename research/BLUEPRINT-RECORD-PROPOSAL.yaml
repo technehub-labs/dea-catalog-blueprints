@@ -89,7 +89,10 @@ blueprint_record_profile:
         source_type: "Blueprint"
         target_type: "ArchitecturePattern"
         predicate_label: "composed of"
-        relationship_type: "composition"
+        relationship_type: "composes"
+        canonical_relationship_schema_field: "relationship_type"
+        root_model_rel_type: "composition"
+        note: "The OpenDEAM root-model rel_type and OpenDEA relationship predicate are different vocabularies; map them explicitly."
         pinned_model_cardinality: "1:1..N"
         minimum_targets: 1
       selected_pattern:
@@ -274,8 +277,10 @@ blueprint_record_profile:
         - "proposed_disposition"
         - "approval_reference"
   state_axes:
-    lifecycle:
+    opendeam_allocation:
       authority: "OpenDEAM v0.4.0 root model"
+      field: "entity.status"
+      current_value: "planned"
       values:
         - "proposed"
         - "planned"
@@ -283,24 +288,36 @@ blueprint_record_profile:
         - "existing"
         - "deprecated"
         - "retired"
-      lifecycle_is_not_approval: true
-    record_review:
-      status: "research-proposal"
+      applies_to: "Blueprint entity allocation, not individual records."
+    metamodel_entity:
+      authority: "OpenDEA Metamodel 1.0.0 normative registry"
+      field: "entity.lifecycle"
+      current_value: "scaffold"
+      applies_to: "Blueprint entity definition, not repository allocation or individual records."
+    blueprint_record:
+      authority: "OpenDEA Metamodel 1.0.0 Blueprint JSON Schema and lifecycle vocabulary 0.9.0"
+      field: "lifecycle_status"
       values:
-        - "not-submitted"
-        - "in-review"
-        - "changes-requested"
-        - "accepted"
-        - "rejected"
-      note: "Must be reconciled with existing repository and org governance vocabularies before normative adoption."
+        - "proposed"
+        - "planned"
+        - "active"
+        - "deprecated"
+        - "retired"
+      schema_property_required_by_upstream: false
+      catalogue_profile_should_require: true
+    record_review:
+      status: "not-standardized"
+      note: "Do not create an approval enum or field until the authoritative governance standard is identified."
     source_reference_verification:
-      independent_of_lifecycle_and_approval: true
+      independent_of_record_lifecycle_and_source_approval: true
   illustrative_candidate_mapping:
     candidate_id: "BLU-CAND-021"
     canonical_id: null
     candidate_name: "Enterprise Systems Integration"
     record_created: false
-    lifecycle_status: "planned"
+    opendeam_allocation_status: "planned"
+    metamodel_entity_lifecycle_status: "scaffold"
+    blueprint_record_lifecycle_status: null
     review_status: "not-submitted"
     composition:
       selected_patterns: []
