@@ -254,7 +254,7 @@ inventory:
       name: "Application Modernisation"
       proposed_entity_type: "Blueprint"
       disposition: "retain"
-      rationale: "Potential target-state and transition composition; distinguish from transformation programme plans."
+      rationale: "Retain as the consolidated application target-state and transition Blueprint, covering legacy coexistence, migration, incremental replacement, cutover, rollback, decommissioning and operational transition. BLU-CAND-046 is merged into this scope unless distinct reusable target-state evidence emerges."
       evidence_status: "repository-level-only"
       canonical_record: null
       pattern_dependencies: []
@@ -517,8 +517,8 @@ inventory:
       family_name: "Transformation and Modernisation"
       name: "Legacy Transformation Architecture"
       proposed_entity_type: "Blueprint"
-      disposition: "retain"
-      rationale: "Potential repeatable coexistence, migration and decommissioning composition; distinguish from a transformation plan."
+      disposition: "merge-review"
+      rationale: "Consolidate into BLU-CAND-022 Application Modernisation. The same Strangler Fig and Anti-Corruption Layer mechanisms and overlapping coexistence, migration, cutover and retirement concerns do not currently establish a distinct reusable target state. Retain this candidate ID for traceability; reopen only with evidence of a materially different scope."
       evidence_status: "repository-level-only"
       canonical_record: null
       pattern_dependencies: []
@@ -638,8 +638,8 @@ inventory:
       family_name: "Legacy reference-model candidates"
       name: "Integration Hub Reference Model"
       proposed_entity_type: "Blueprint"
-      disposition: "rename-review"
-      rationale: "Likely candidate for Enterprise Integration or Integration Platform Blueprint; avoid preserving legacy 'reference model' naming as canonical."
+      disposition: "merge-review"
+      rationale: "Consolidate into BLU-CAND-021 Enterprise Systems Integration as a possible integration-platform topology/deployment view. API Gateway, Saga and Transaction Outbox do not establish a separate reference-model Blueprint. Reopen only if a separately bounded integration-platform product architecture, ownership, lifecycle and operational model are evidenced."
       evidence_status: "repository-level-only"
       canonical_record: null
       pattern_dependencies: []
