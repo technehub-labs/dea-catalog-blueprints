@@ -1,0 +1,409 @@
+{
+  "suite_id": "BLUEPRINT-PROFILE-SYNTHETIC-FIXTURES",
+  "suite_version": "0.1.0",
+  "status": "research-test-data",
+  "normative": false,
+  "canonical_records": false,
+  "purpose": "Isolated synthetic source snapshots for exercising proposed Blueprint profile semantic rules. This suite does not validate the upstream Blueprint schema or establish profile authority.",
+  "baseline": {
+    "candidate": {
+      "id": "test:blueprint-synthetic-001",
+      "type": "Blueprint",
+      "lifecycle_status": "planned",
+      "composition_patterns": [
+        {
+          "entity_type": "ArchitecturePattern",
+          "entity_id": "test:ap-synthetic-001",
+          "repository": "synthetic/dea-catalog-patterns",
+          "source_pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "composition_role": "direct-supporting",
+          "scenario_ids": [
+            "SCN-001"
+          ],
+          "view_ids": [
+            "VIEW-001"
+          ]
+        }
+      ],
+      "external_catalogue_references": [
+        {
+          "entity_type": "InformationSystemInterface",
+          "entity_id": "test:interface-synthetic-001",
+          "repository": "synthetic/dea-catalog-interfaces",
+          "source_pin": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "verification_status": "verified",
+          "source_lifecycle_status": "active",
+          "source_approval_status": "approved"
+        }
+      ],
+      "scenarios": [
+        {
+          "scenario_id": "SCN-001",
+          "evidence_ids": [
+            "EVID-001"
+          ],
+          "view_ids": [
+            "VIEW-001"
+          ],
+          "decision_ids": [
+            "DEC-001"
+          ]
+        }
+      ],
+      "architecture_views": [
+        {
+          "view_id": "VIEW-001"
+        }
+      ],
+      "decisions": [
+        {
+          "decision_id": "DEC-001"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "EVID-001",
+          "evidence_type": "test",
+          "supports": [
+            "SCN-001"
+          ],
+          "source": "synthetic://evidence/001",
+          "observed_or_collected_at": "2026-01-01",
+          "scope": "synthetic integration scenario",
+          "confidence": "high",
+          "review_status": "accepted"
+        }
+      ]
+    },
+    "sources": {
+      "architecture_patterns": [
+        {
+          "entity_type": "ArchitecturePattern",
+          "entity_id": "test:ap-synthetic-001",
+          "repository": "synthetic/dea-catalog-patterns",
+          "source_pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "external_entities": [
+        {
+          "entity_type": "InformationSystemInterface",
+          "entity_id": "test:interface-synthetic-001",
+          "repository": "synthetic/dea-catalog-interfaces",
+          "source_pin": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    },
+    "relationships": [
+      {
+        "source": "test:blueprint-synthetic-001",
+        "target": "test:ap-synthetic-001",
+        "predicate": "composes"
+      }
+    ],
+    "dependency_integrity": {
+      "artifact_blob_verified": true,
+      "schema_ref_resolution": "local-approved-closure"
+    }
+  },
+  "cases": [
+    {
+      "id": "PF-001",
+      "kind": "positive",
+      "intent": "Complete synthetic candidate with a resolved AP and correctly directed composes edge.",
+      "expected": "pass",
+      "expected_rule_ids": [],
+      "overrides": {}
+    },
+    {
+      "id": "PF-002",
+      "kind": "negative",
+      "intent": "No selected AP and no composes edge.",
+      "expected": "fail",
+      "expected_rule_ids": [
+        "CMP-001",
+        "CMP-003"
+      ],
+      "overrides": {
+        "candidate": {
+          "composition_patterns": []
+        },
+        "relationships": []
+      }
+    },
+    {
+      "id": "PF-003",
+      "kind": "negative",
+      "intent": "Composition edge is reversed.",
+      "expected": "fail",
+      "expected_rule_ids": [
+        "CMP-003"
+      ],
+      "overrides": {
+        "relationships": [
+          {
+            "source": "test:ap-synthetic-001",
+            "target": "test:blueprint-synthetic-001",
+            "predicate": "composes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PF-004",
+      "kind": "negative",
+      "intent": "Selected AP is absent from the pinned source snapshot.",
+      "expected": "fail",
+      "expected_rule_ids": [
+        "CMP-002"
+      ],
+      "overrides": {
+        "sources": {
+          "architecture_patterns": []
+        }
+      }
+    },
+    {
+      "id": "PF-005",
+      "kind": "negative",
+      "intent": "Research candidate identifier is used as the record identity.",
+      "expected": "fail",
+      "expected_rule_ids": [
+        "ID-001"
+      ],
+      "overrides": {
+        "candidate": {
+          "id": "BLU-CAND-021"
+        }
+      }
+    },
+    {
+      "id": "PF-006",
+      "kind": "negative",
+      "intent": "Typed reference uses a mutable branch instead of an immutable commit SHA.",
+      "expected": "fail",
+      "expected_rule_ids": [
+        "REF-001"
+      ],
+      "overrides": {
+        "candidate": {
+          "external_catalogue_references": [
+            {
+              "entity_type": "InformationSystemInterface",
+              "entity_id": "test:interface-synthetic-001",
+              "repository": "synthetic/dea-catalog-interfaces",
+              "source_pin": "main",
+              "verification_status": "verified",
+              "source_lifecycle_status": "active",
+              "source_approval_status": "approved"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "PF-007",
+      "kind": "negative",
+      "intent": "Resolved source record type differs from the typed reference.",
+      "expected": "fail",
+      "expected_rule_ids": [
+        "REF-002"
+      ],
+      "overrides": {
+        "sources": {
+          "external_entities": [
+            {
+              "entity_type": "API",
+              "entity_id": "test:interface-synthetic-001",
+              "repository": "synthetic/dea-catalog-interfaces",
+              "source_pin": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "PF-008",
+      "kind": "negative",
+      "intent": "Source lifecycle, source approval and local verification are conflated or omitted.",
+      "expected": "fail",
+      "expected_rule_ids": [
+        "REF-003"
+      ],
+      "overrides": {
+        "candidate": {
+          "external_catalogue_references": [
+            {
+              "entity_type": "InformationSystemInterface",
+              "entity_id": "test:interface-synthetic-001",
+              "repository": "synthetic/dea-catalog-interfaces",
+              "source_pin": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "verification_status": "verified",
+              "approval_inferred_from_lifecycle": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "PF-009",
+      "kind": "negative",
+      "intent": "Scenario references dangling evidence, view and decision identifiers.",
+      "expected": "fail",
+      "expected_rule_ids": [
+        "TRC-001",
+        "TRC-002"
+      ],
+      "overrides": {
+        "candidate": {
+          "scenarios": [
+            {
+              "scenario_id": "SCN-001",
+              "evidence_ids": [
+                "EVID-MISSING"
+              ],
+              "view_ids": [
+                "VIEW-MISSING"
+              ],
+              "decision_ids": [
+                "DEC-MISSING"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "PF-010",
+      "kind": "negative",
+      "intent": "Evidence lacks provenance and supported-claim information.",
+      "expected": "fail",
+      "expected_rule_ids": [
+        "TRC-003"
+      ],
+      "overrides": {
+        "candidate": {
+          "evidence": [
+            {
+              "evidence_id": "EVID-001",
+              "evidence_type": "test",
+              "supports": [],
+              "source": "",
+              "observed_or_collected_at": "",
+              "scope": "",
+              "confidence": "",
+              "review_status": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "PF-011",
+      "kind": "negative",
+      "intent": "Unresolved reference is marked deferred without a structured deferral record.",
+      "expected": "fail",
+      "expected_rule_ids": [
+        "REF-005"
+      ],
+      "overrides": {
+        "candidate": {
+          "external_catalogue_references": [
+            {
+              "entity_type": "InformationSystemInterface",
+              "entity_id": "test:interface-missing-001",
+              "repository": "synthetic/dea-catalog-interfaces",
+              "source_pin": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "verification_status": "deferred",
+              "source_lifecycle_status": "unknown",
+              "source_approval_status": "unknown"
+            }
+          ]
+        },
+        "sources": {
+          "external_entities": []
+        }
+      }
+    },
+    {
+      "id": "PF-012",
+      "kind": "negative",
+      "intent": "Duplicate AP selection and duplicate composes edge.",
+      "expected": "fail",
+      "expected_rule_ids": [
+        "CMP-004"
+      ],
+      "overrides": {
+        "candidate": {
+          "composition_patterns": [
+            {
+              "entity_type": "ArchitecturePattern",
+              "entity_id": "test:ap-synthetic-001",
+              "repository": "synthetic/dea-catalog-patterns",
+              "source_pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "composition_role": "direct-supporting",
+              "scenario_ids": [
+                "SCN-001"
+              ],
+              "view_ids": [
+                "VIEW-001"
+              ]
+            },
+            {
+              "entity_type": "ArchitecturePattern",
+              "entity_id": "test:ap-synthetic-001",
+              "repository": "synthetic/dea-catalog-patterns",
+              "source_pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "composition_role": "direct-supporting",
+              "scenario_ids": [
+                "SCN-001"
+              ],
+              "view_ids": [
+                "VIEW-001"
+              ]
+            }
+          ]
+        },
+        "relationships": [
+          {
+            "source": "test:blueprint-synthetic-001",
+            "target": "test:ap-synthetic-001",
+            "predicate": "composes"
+          },
+          {
+            "source": "test:blueprint-synthetic-001",
+            "target": "test:ap-synthetic-001",
+            "predicate": "composes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PF-013",
+      "kind": "blocker",
+      "intent": "Pinned dependency artifact fails expected Git blob identity verification.",
+      "expected": "block",
+      "expected_rule_ids": [
+        "DEP-001"
+      ],
+      "overrides": {
+        "dependency_integrity": {
+          "artifact_blob_verified": false
+        }
+      }
+    },
+    {
+      "id": "PF-014",
+      "kind": "blocker",
+      "intent": "Schema reference escapes the approved local dependency closure.",
+      "expected": "block",
+      "expected_rule_ids": [
+        "DEP-002"
+      ],
+      "overrides": {
+        "dependency_integrity": {
+          "schema_ref_resolution": "network"
+        }
+      }
+    }
+  ]
+}
