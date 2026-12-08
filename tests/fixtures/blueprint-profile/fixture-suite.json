@@ -173,7 +173,14 @@
       "overrides": {
         "candidate": {
           "id": "BLU-CAND-021"
-        }
+        },
+        "relationships": [
+          {
+            "source": "BLU-CAND-021",
+            "target": "test:ap-synthetic-001",
+            "predicate": "composes"
+          }
+        ]
       }
     },
     {
