@@ -8,7 +8,7 @@ This assessment examines the canonical Architecture Pattern records in `technehu
 
 The generated `CATALOG.yaml` contains 2,282 canonical entities overall, but only **85 entries are typed `ArchitecturePattern`**. The mapping is restricted to records where `type: ArchitecturePattern` and `state: canonical`. The catalogue snapshot used here has blob SHA `1f8c3c7b4befe5b003107cbb6e9f1d4b0b2486f5`.
 
-Fifteen canonical pattern records were inspected at entity-file level for their problem, solution, applicability and provenance. The full set of 85 was inventoried by type and canonical state. Candidate associations below are therefore a focused discovery map, not a complete record-by-record analysis of all 85 patterns against all 58 candidates.
+Sixty of the 85 canonical Architecture Pattern records have now been inspected at entity-file level for their problem, solution, applicability and provenance. The full set of 85 was inventoried by type and canonical state; the remaining 25 records are outside the current detailed review. The Enterprise Systems Integration mapping below is based on the inspected records and is a focused discovery assessment, not a complete record-by-record analysis of all 85 patterns against all 58 Blueprint candidates.
 
 Machine-readable mapping: [PATTERN-DEPENDENCY-MAP.yaml](./PATTERN-DEPENDENCY-MAP.yaml).
 
@@ -25,7 +25,7 @@ Machine-readable mapping: [PATTERN-DEPENDENCY-MAP.yaml](./PATTERN-DEPENDENCY-MAP
 | Candidate | Relevant canonical APs identified | Coverage assessment |
 |---|---|---|
 | Business Capability Architecture | Decompose by Business Capability; Decompose by Domain-Driven Bounded Context | Partial. These address service/domain decomposition, not a complete business architecture. |
-| Enterprise Systems Integration | API Gateway; Anti-Corruption Layer; Saga; Transaction Outbox; Event Sourcing; CQRS | Promising but partial. Needs messaging, routing, transformation, delivery and protocol mediation review. |
+| Enterprise Systems Integration | API Gateway; Message; Message Channel; Message Endpoint; Message Router; Message Translator; Normalizer; Pipes and Filters; Splitter; Aggregator; Publish-Subscribe Channel; Publisher/Subscriber; Event-Driven Consumer; Polling Consumer; Guaranteed Delivery; Idempotent Consumer; Dead Letter Channel; Retry; Queue-Based Load Leveling; Async Request-Reply; Correlation Identifier; Gateway Routing/Aggregation; Content Enricher; Claim Check; Saga; Compensating Transaction; Transaction Outbox; Transaction Log Tailing; Distributed Tracing; Log Aggregation; Wire Tap; Control Bus; Throttling; Gatekeeper; Ambassador; Circuit Breaker; Bulkhead; Server-Side Service Discovery; CQRS; Event Sourcing; Anti-Corruption Layer | Substantial reusable pattern coverage across API mediation, messaging, transformation, delivery, event publication, coordination and operations. Still not a complete enterprise integration architecture. |
 | Application Modernisation | Strangler Fig; Anti-Corruption Layer; API Gateway (conditional) | Promising but partial. Migration and transition concerns extend beyond these patterns. |
 | Cloud Architecture | Infrastructure as Code; Immutable Infrastructure; Sidecar Proxy Mesh (conditional) | Partial. No broad cloud landing-zone or workload architecture coverage established. |
 | Identity and Access Architecture | Federated Identity | Insufficient. Federation alone does not cover IAM. |
@@ -36,7 +36,46 @@ Machine-readable mapping: [PATTERN-DEPENDENCY-MAP.yaml](./PATTERN-DEPENDENCY-MAP
 
 Exact identifiers and record paths are in the YAML map. The mapped APs remain independently owned by `dea-catalog-patterns`.
 
-## 4. Important false-positive controls
+## 4. Enterprise Systems Integration: expanded record-level findings
+
+The focused review examined the problem, solution and applicability statements of the integration-relevant AP records rather than relying on titles alone. The 40 associations in the machine-readable map are **supporting options**, not a prescribed stack or a claim that every pattern belongs in every implementation.
+
+### Concern groups
+
+| Concern | Relevant AP mechanisms | Architectural interpretation |
+|---|---|---|
+| API and edge mediation | API Gateway; Gateway Routing; Gateway Aggregation; Gatekeeper; Ambassador; Backend for Frontend; Backends for Frontends; API Composition | Select according to consumer topology, trust boundary, routing needs and client-specific composition. These are not interchangeable. |
+| Message-based connectivity | Message; Message Channel; Message Endpoint; Publisher/Subscriber; Publish-Subscribe Channel; Event-Driven Consumer; Polling Consumer | Establishes asynchronous decoupling. Channel semantics, delivery model and consumer pacing must be explicit. |
+| Routing and transformation | Message Router; Message Translator; Normalizer; Content Enricher; Splitter; Aggregator; Pipes and Filters | Covers routing, format conversion, canonicalisation, enrichment, decomposition, recombination and staged processing. |
+| Reliability and flow control | Guaranteed Delivery; Idempotent Consumer; Dead Letter Channel; Retry; Queue-Based Load Leveling; Priority Queue; Competing Consumers; Throttling; Claim Check; Correlation Identifier; Async Request-Reply | Addresses persistence, duplicates, poison messages, transient failure, back-pressure, prioritisation, scale, payload size and request/reply correlation. Policies and operational thresholds remain Blueprint decisions. |
+| Event and transaction coordination | Transaction Outbox; Transaction Log Tailing; Saga; Compensating Transaction; Choreography; CQRS; Event Sourcing | These solve different problems. Outbox and log tailing are alternative publication mechanisms in suitable contexts; Saga and Choreography concern workflow coordination; Event Sourcing and CQRS are domain/data design choices, not default integration prerequisites. |
+| Runtime resilience and operations | Circuit Breaker; Bulkhead; Service Discovery / Server-Side Discovery; Distributed Tracing; Log Aggregation; Health Check API; Health Endpoint Monitoring; Wire Tap; Control Bus | Provides resilience, endpoint discovery, observability, health, audit and runtime management. Operational ownership and service objectives still need to be defined. |
+| Legacy and heterogeneous integration | Anti-Corruption Layer; Strangler Fig; Message Translator; Normalizer; Gatekeeper | Useful at system and model boundaries. Strangler Fig is principally a transformation pattern and should not be treated as a mandatory integration component. |
+
+### Composition cautions
+
+- **Outbox versus transaction-log tailing:** choose based on database/platform capabilities, operational ownership and consistency guarantees. They are not two mandatory layers in one design.
+- **Saga versus choreography:** Saga describes distributed transaction coordination; choreography is one coordination style. A Saga can be orchestrated or choreographed. The choice depends on process complexity, visibility and control requirements.
+- **Event Sourcing versus event publication:** event sourcing is a state-persistence model. Publishing integration events does not require adopting event sourcing.
+- **CQRS versus integration:** CQRS is a read/write separation choice. It should not be introduced merely because systems exchange messages.
+- **API Gateway versus message broker:** synchronous request mediation and asynchronous message distribution are different interaction styles. One does not replace the other.
+- **Duplicate or overlapping AP records:** the catalogue contains conceptually overlapping entries (for example, Publisher/Subscriber and Publish-Subscribe Channel; two Competing Consumers entries; two Circuit Breaker entries; two Pipes and Filters entries). The Blueprint should cite the exact record that fits the selected semantics. The AP catalogue owner may separately decide whether these records need reconciliation; this review does not consolidate or alter AP records.
+
+### Material architecture gaps
+
+The AP corpus does not, by itself, define enterprise integration governance or a complete target architecture. The Blueprint must supply or reference authoritative assets for:
+
+1. API and message contract ownership, lifecycle, compatibility and version governance.
+2. Schema registry and canonical information model stewardship.
+3. Protocol-specific connectivity and adapter strategy where no matching AP is present.
+4. Integration-platform topology, trust zones, deployment model and tenancy boundaries.
+5. Identity propagation, authentication, authorisation, secrets and data protection across integration paths.
+6. End-to-end service levels, delivery objectives, operational ownership, incident handling, reconciliation and exception management.
+7. Enterprise integration standards, portfolio governance, platform product ownership and lifecycle controls.
+
+These are Blueprint-level views, decisions, controls or references to authoritative domain assets. They should not automatically become new AP candidates.
+
+## 5. Important false-positive controls
 
 The discovery process surfaced lexical matches that must not become dependencies:
 
@@ -47,7 +86,7 @@ The discovery process surfaced lexical matches that must not become dependencies
 
 These exclusions are captured explicitly in the machine-readable map.
 
-## 5. Implications for the candidate backlog
+## 6. Implications for the candidate backlog
 
 1. Enterprise Systems Integration is the strongest candidate for the next detailed composition study, but its pattern set must be expanded beyond the six inspected associations.
 2. Application Modernisation and Legacy Transformation overlap materially. Their common Strangler Fig and Anti-Corruption Layer associations strengthen the case for comparing them as one blueprint with a transition view, or two candidates only if their target-state scopes differ.
@@ -56,7 +95,7 @@ These exclusions are captured explicitly in the machine-readable map.
 5. Identity and Access, Multi-Agent Systems and Cloud Architecture are not ready for pilot selection on pattern coverage alone.
 6. Data Mesh has no direct AP match in the inspected canonical AP set. This is a pattern-catalogue coverage gap, not grounds to invent an AP or substitute an unrelated mesh pattern.
 
-## 6. Catalogue coverage observation
+## 7. Catalogue coverage observation
 
 The current canonical AP corpus is materially weighted toward microservices, distributed systems, integration and cloud-native concerns. The Blueprint candidate inventory is much broader: operating models, business architecture, data, security, AI/agentic, transformation and industry architecture.
 
@@ -67,15 +106,15 @@ This mismatch has two consequences:
 
 A Blueprint may reference non-AP authorities and domain assets. Its defining BLU → AP composition should nevertheless remain truthful and must not be padded with unrelated patterns to satisfy a numeric threshold.
 
-## 7. Next sequence
+## 8. Next sequence
 
-1. Expand the record-level review of all 85 canonical APs for the strongest candidate, Enterprise Systems Integration.
+1. Complete the entity-file review of the remaining 25 canonical AP records and confirm whether any alter the Enterprise Systems Integration coverage assessment.
 2. Compare Application Modernisation with Legacy Transformation and decide whether one is a variant/transition view of the other.
 3. Reconcile Integration Hub Reference Model with Enterprise Systems Integration.
 4. Identify genuine pattern-catalogue gaps separately from Blueprint-specific architecture content.
 5. Only then select a pilot and define the BLU composition and record template.
 
-## 8. Sources
+## 9. Sources
 
 - [Architecture Pattern catalogue index](https://github.com/technehub-labs/dea-catalog-patterns/blob/main/CATALOG.yaml) — snapshot SHA recorded in the YAML.
 - [API Gateway](https://github.com/technehub-labs/dea-catalog-patterns/blob/main/entities/v1-alpha/a/api-gateway-v4yvt8/dea-architecture-pattern-api-gateway-v4yvt8.yaml).
