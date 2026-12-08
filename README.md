@@ -244,6 +244,15 @@ A blueprint may reference any of these assets when the relationship is meaningfu
 - **Allocation pointer:** [metamodel-pointer.yaml](./metamodel-pointer.yaml)
 - **Root model validation:** CI validates the pointer against its pinned OpenDEAM root model.
 
+## 13. Candidate inventory and boundary assessment
+
+The initial candidate taxonomy is maintained as a research register, not as a list of approved Blueprint records.
+
+- [Machine-readable candidate inventory](./research/CANDIDATE-INVENTORY.yaml) — stable research IDs, family, provisional disposition, rationale, and evidence status for the 55 initial candidates plus three legacy candidates.
+- [Candidate boundary assessment](./research/BOUNDARY-ASSESSMENT.md) — repository ownership findings, overlap decisions, legacy reconciliation, and the next qualification sequence.
+
+Candidate dispositions are provisional. A `retain` decision means only that a candidate should proceed to evidence and dependency qualification; it does not create a canonical BLU record. Exact Architecture Pattern dependencies must be resolved to canonical AP identifiers before any candidate is admitted.
+
 ## License
 
 Apache 2.0 — see [LICENSE](./LICENSE) and [NOTICE](./NOTICE).
