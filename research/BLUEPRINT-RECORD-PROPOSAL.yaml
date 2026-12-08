@@ -79,10 +79,10 @@ blueprint_record_profile:
     outcomes:
       required:
         - "intended_outcomes"
-        - "success_measures"
       fields:
-        intended_outcomes: {}
-        success_measures: {}
+        intended_outcomes:
+          item_required: ["outcome", "success_measure"]
+          note: "Each outcome carries its own singular success_measure; there is no separate success_measures collection."
     composition:
       required: true
       relationship:
@@ -135,17 +135,20 @@ blueprint_record_profile:
           - "unresolved_reason"
           - "deferral"
         relationship_fields:
-          - "predicate"
-          - "direction"
-          - "source_relationship_id"
-          - "source_relationship_status"
-          - "provenance_verification_status"
+          required: ["predicate", "direction"]
+          optional: ["source_relationship_id", "source_relationship_status", "provenance_verification_status"]
+          direction_value: "source-to-target"
         source_pin:
           required: true
           accepted_forms:
             - "immutable Git commit SHA"
             - "release tag resolved to immutable commit SHA"
           mutable_branch_only: false
+        deferral:
+          required_when_verification_status_is: "deferred"
+          status: "proposed-profile-local"
+          fields: ["approval_reference", "authorising_role", "rationale", "scope", "review_condition", "approved_at"]
+          note: "Approval authority and evidence format require governance confirmation; deferral does not establish verification."
         verification_status_vocabulary:
           - "verified"
           - "unverified"
@@ -165,7 +168,7 @@ blueprint_record_profile:
         - "context"
         - "actors_and_systems"
         - "trigger"
-        - "interaction_or_operating_flow"
+        - "flow"
         - "expected_outcome"
         - "failure_conditions"
         - "evidence_ids"
