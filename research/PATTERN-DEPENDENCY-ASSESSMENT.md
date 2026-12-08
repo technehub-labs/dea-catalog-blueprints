@@ -8,7 +8,7 @@ This assessment examines the canonical Architecture Pattern records in `technehu
 
 The generated `CATALOG.yaml` contains 2,282 canonical entities overall, but only **85 entries are typed `ArchitecturePattern`**. The mapping is restricted to records where `type: ArchitecturePattern` and `state: canonical`. The catalogue snapshot used here has blob SHA `1f8c3c7b4befe5b003107cbb6e9f1d4b0b2486f5`.
 
-Sixty of the 85 canonical Architecture Pattern records have now been inspected at entity-file level for their problem, solution, applicability and provenance. The full set of 85 was inventoried by type and canonical state; the remaining 25 records are outside the current detailed review. The Enterprise Systems Integration mapping below is based on the inspected records and is a focused discovery assessment, not a complete record-by-record analysis of all 85 patterns against all 58 Blueprint candidates.
+Sixty-four of the 85 canonical Architecture Pattern records have now been inspected at entity-file level for their problem, solution, applicability and provenance. The full set of 85 was inventoried by type and canonical state; the remaining 21 records are outside the current detailed review. The Enterprise Systems Integration mapping below is based on the inspected records and is a focused discovery assessment, not a complete record-by-record analysis of all 85 patterns against all 58 Blueprint candidates.
 
 Machine-readable mapping: [PATTERN-DEPENDENCY-MAP.yaml](./PATTERN-DEPENDENCY-MAP.yaml).
 
@@ -88,12 +88,12 @@ These exclusions are captured explicitly in the machine-readable map.
 
 ## 6. Implications for the candidate backlog
 
-1. Enterprise Systems Integration is the strongest candidate for the next detailed composition study, but its pattern set must be expanded beyond the six inspected associations.
+1. Enterprise Systems Integration is the strongest candidate for a pilot Blueprint assessment. Before pilot admission, complete the remaining 21 AP record reviews and define the bounded scope, contexts, integration flows, non-functional requirements and governance views.
 2. Application Modernisation and Legacy Transformation overlap materially. Their common Strangler Fig and Anti-Corruption Layer associations strengthen the case for comparing them as one blueprint with a transition view, or two candidates only if their target-state scopes differ.
 3. Integration Hub Reference Model should not be treated as a separate blueprint until it is reconciled with Enterprise Systems Integration.
 4. Business Capability Architecture has one directly relevant pattern, but that pattern is about service decomposition, not the whole capability architecture. Do not overstate its coverage.
 5. Identity and Access, Multi-Agent Systems and Cloud Architecture are not ready for pilot selection on pattern coverage alone.
-6. Data Mesh has no direct AP match in the inspected canonical AP set. This is a pattern-catalogue coverage gap, not grounds to invent an AP or substitute an unrelated mesh pattern.
+6. The 85-record catalogue index contains no Data Mesh-specific AP entry identified in the initial inventory; the remaining 21 entity files still require review. This is not grounds to substitute an unrelated mesh pattern.
 
 ## 7. Catalogue coverage observation
 
