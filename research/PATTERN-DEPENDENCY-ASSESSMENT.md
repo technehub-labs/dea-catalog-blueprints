@@ -38,7 +38,7 @@ Exact identifiers and record paths are in the YAML map. The mapped APs remain in
 
 ## 4. Enterprise Systems Integration: expanded record-level findings
 
-The focused review examined the problem, solution and applicability statements of the integration-relevant AP records rather than relying on titles alone. The 40 associations in the machine-readable map are **supporting options**, not a prescribed stack or a claim that every pattern belongs in every implementation.
+The focused review examined the problem, solution and applicability statements of the integration-relevant AP records rather than relying on titles alone. The 43 associations in the machine-readable map are **supporting options**, not a prescribed stack or a claim that every pattern belongs in every implementation.
 
 ### Concern groups
 
