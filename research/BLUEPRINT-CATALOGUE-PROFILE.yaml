@@ -23,6 +23,10 @@ blueprint_catalogue_profile:
         blob_sha: "30952d393a01afc91ef327f4c34433d6c603c31c"
         status: "blocked-upstream-defect"
         issue: "https://github.com/technehub-labs/dea-metamodel/issues/221"
+      entity_base_schema:
+        path: "schemas/entities/entity.json"
+        blob_sha: "0bf6fafd7d2fb536f0ef08f953592443d5288193"
+        status: "transitive-reference-required-by-metadata-schema"
       relationship_schema:
         path: "schemas/relationships/relationship-instance.json"
         blob_sha: "fbe116255bf108c47f90c7aa941d68af1175cbfa"
