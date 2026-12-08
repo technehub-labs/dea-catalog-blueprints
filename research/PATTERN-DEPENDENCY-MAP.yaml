@@ -11,6 +11,8 @@ mapping:
   catalog_scope:
     total_canonical_entities: 2282
     canonical_architecture_pattern_records: 85
+    record_level_reviewed: 60
+    record_level_not_yet_reviewed: 25
     note: "The overall catalogue entity count is not the Architecture Pattern count. Mapping is restricted to entries typed ArchitecturePattern and state canonical."
   relationship_semantics:
     direct-supporting: "The inspected AP addresses a material design concern in the candidate; not automatically mandatory."
@@ -359,6 +361,24 @@ mapping:
       type: "ArchitecturePattern"
       state: "canonical"
       version: "0.1.0"
+    - id: "dea:architecture-pattern-choreography-d4fz84"
+      name: "Choreography"
+      path: "entities/v1-alpha/c/choreography-d4fz84/dea-architecture-pattern-choreography-d4fz84.yaml"
+      type: "ArchitecturePattern"
+      state: "canonical"
+      version: "0.1.0"
+    - id: "dea:architecture-pattern-splitter-u5m628"
+      name: "Splitter"
+      path: "entities/v1-alpha/s/splitter-u5m628/dea-architecture-pattern-splitter-u5m628.yaml"
+      type: "ArchitecturePattern"
+      state: "canonical"
+      version: "0.1.0"
+    - id: "dea:architecture-pattern-service-discovery-server-side-discovery-6s5y5w"
+      name: "Service Discovery / Server-Side Discovery"
+      path: "entities/v1-alpha/s/service-discovery-server-side-discovery-6s5y5w/dea-architecture-pattern-service-discovery-server-side-discovery-6s5y5w.yaml"
+      type: "ArchitecturePattern"
+      state: "canonical"
+      version: "0.1.0"
   candidate_assessments:
     - candidate_id: "BLU-CAND-007"
       candidate_name: "Business Capability Architecture"
@@ -414,6 +434,9 @@ mapping:
         - pattern_id: "dea:architecture-pattern-publisher-subscriber-3cqrwd"
           relationship: "conditional-supporting"
           rationale: "Supports asynchronous event distribution where producer and consumer populations are decoupled; overlaps conceptually with Publish-Subscribe Channel and requires catalogue-level distinction."
+        - pattern_id: "dea:architecture-pattern-choreography-d4fz84"
+          relationship: "conditional-supporting"
+          rationale: "Supports event-driven process coordination where services react to published events without a central orchestrator."
         - pattern_id: "dea:architecture-pattern-event-driven-consumer-keyg29"
           relationship: "conditional-supporting"
           rationale: "Supports push-based consumption where low-latency event reaction is required."
