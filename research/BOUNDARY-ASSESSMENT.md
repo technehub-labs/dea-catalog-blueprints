@@ -84,7 +84,7 @@ Sector labels alone do not establish reusable blueprints. Telecom, banking, heal
 | Legacy candidate | Initial direction | Required decision |
 |---|---|---|
 | Digital Platform Reference Architecture | Boundary review | Compare against DERA's synthesis role. Retain only if it can be reframed as a bounded Digital Platform Blueprint with explicit target state and pattern composition. |
-| Integration Hub Reference Model | Rename review | Assess as Enterprise Integration or Integration Platform Blueprint; do not preserve “reference model” as an automatic canonical title. |
+| Integration Hub Reference Model (`BLU-LEG-057`) | Merge-review into Enterprise Systems Integration (`BLU-CAND-021`) | Retain as a possible integration-platform topology/deployment view; reopen separately only if a distinct platform product architecture, ownership, lifecycle and operational boundary are evidenced. |
 | Data Mesh Reference Model | Rename review | Assess as Data Mesh Architecture Blueprint; verify its target state and pattern composition against Enterprise Data Architecture. |
 
 ## 7. Focused candidate reconciliation outcomes
