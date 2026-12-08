@@ -194,7 +194,7 @@ blueprint_profile_validation_plan:
         kind: "negative"
         intent: "Unresolved reference is marked deferred without approved deferral evidence."
         expected: "fail"
-        rule_ids: ["REF-001"]
+        rule_ids: ["REF-005"]
       - id: "PF-012"
         kind: "negative"
         intent: "Duplicate AP selection or duplicate composition relationship."
