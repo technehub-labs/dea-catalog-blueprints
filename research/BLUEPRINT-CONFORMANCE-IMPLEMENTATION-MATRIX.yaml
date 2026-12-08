@@ -1,0 +1,193 @@
+blueprint_conformance_plan:
+  version: "0.1.0"
+  status: "research-proposal"
+  normative: false
+  authority_pins:
+    opendeam_allocation:
+      repository: "technehub-labs/dea-architecture-framework"
+      path: "model/opendeam-model.yaml"
+      ref: "v0.4.0"
+      entity_id: "dea:entity-blueprint"
+      alias: "BLU"
+      allocation_status: "planned"
+      composition:
+        target_alias: "AP"
+        label: "composed of"
+        root_model_rel_type: "composition"
+        cardinality: "1:1..N"
+    opendea_metamodel:
+      repository: "technehub-labs/dea-metamodel"
+      normative_version: "1.0.0"
+      normative_source: "metamodel/dea-metamodel.yaml"
+      manifest: "metamodel/manifest.yaml"
+      metamodel_entity:
+        id: "dea:Blueprint"
+        legacy_id: "dea:entity-blueprint"
+        lifecycle: "scaffold"
+      blueprint_schema:
+        path: "schemas/entities/blueprint.json"
+        declared_metamodel_version: "1.0.0"
+        inspected_commit: "8da4ebf96f9855a1a1571952f225aaba36951183"
+      relationship_schema:
+        path: "schemas/relationships/relationship-instance.json"
+        declared_metamodel_version: "1.0.0"
+        predicate_for_composition: "composes"
+      lifecycle_vocabulary:
+        path: "metamodel/vocabularies/lifecycle.yaml"
+        version: "0.9.0"
+        inspected_commit: "06a33d06c3d36d2864231797097645e71e958d25"
+        record_values:
+          - "proposed"
+          - "planned"
+          - "active"
+          - "deprecated"
+          - "retired"
+  lifecycle_axes:
+    opendeam_allocation:
+      field: "entity.status"
+      current: "planned"
+      vocabulary:
+        - "proposed"
+        - "planned"
+        - "scaffold"
+        - "existing"
+        - "deprecated"
+        - "retired"
+    metamodel_entity:
+      field: "entity.lifecycle"
+      current: "scaffold"
+    blueprint_record:
+      field: "lifecycle_status"
+      current: null
+      vocabulary:
+        - "proposed"
+        - "planned"
+        - "active"
+        - "deprecated"
+        - "retired"
+      profile_required: true
+    approval:
+      field: null
+      status: "not-standardized"
+      rule: "Do not introduce an approval enum or field until its authority is identified."
+  schema_findings:
+    - id: "SCH-001"
+      severity: "blocking"
+      finding: "Blueprint version pattern does not accept semantic version 1.2.3 when evaluated as a parsed regular expression."
+      source: "schemas/entities/blueprint.json"
+      action: "Raise upstream metamodel change request; fix normative source and generated schema; add positive and negative fixtures."
+    - id: "SCH-002"
+      severity: "blocking"
+      finding: "lifecycle_status is declared but not included in the upstream schema required array."
+      action: "Require lifecycle_status in the catalogue-specific profile overlay."
+    - id: "SCH-003"
+      severity: "blocking"
+      finding: "relationships is optional and the Blueprint schema does not enforce one or more ArchitecturePattern composition targets."
+      action: "Enforce minimum one outgoing composes relationship to an ArchitecturePattern in the semantic validator."
+    - id: "SCH-004"
+      severity: "blocking"
+      finding: "external_references has only system and identifier; it does not provide the typed source-record and immutable-pin contract proposed for this catalogue."
+      action: "Define a catalogue profile reference structure; avoid modifying generated upstream schemas."
+    - id: "SCH-005"
+      severity: "blocking"
+      finding: "OpenDEAM allocation pin and OpenDEA metamodel/schema pin are independent but only the former is declared in metamodel-pointer.yaml."
+      action: "Introduce an independently governed immutable metamodel dependency pointer."
+  validation_layers:
+    - id: "VAL-01"
+      name: "Dependency pin integrity"
+      stage: "first"
+      checks:
+        - "OpenDEAM root model pin resolves and contains the expected BLU allocation."
+        - "OpenDEA normative metamodel version and immutable commit are declared."
+        - "Blueprint, relationship and lifecycle artifacts resolve at the pinned commit."
+        - "Artifact digests match the committed dependency manifest."
+    - id: "VAL-02"
+      name: "Upstream JSON Schema"
+      stage: "after-upstream-fix"
+      checks:
+        - "Blueprint JSON Schema is valid Draft 7."
+        - "All local $ref values resolve within the pinned metamodel snapshot."
+        - "Canonical Blueprint records validate against the generated Blueprint schema."
+        - "Semantic version positive and negative fixtures behave correctly."
+    - id: "VAL-03"
+      name: "Catalogue profile"
+      stage: "after-profile-approval"
+      checks:
+        - "lifecycle_status is present and belongs to the base lifecycle vocabulary."
+        - "Required Blueprint scope, applicability, outcomes, evidence and governance sections are present."
+        - "Candidate and legacy research identifiers are rejected as canonical IDs."
+        - "No unapproved approval-state field or enum is introduced."
+    - id: "VAL-04"
+      name: "Composition and relationship semantics"
+      stage: "after-profile-approval"
+      checks:
+        - "At least one relationship instance has source_id equal to the Blueprint ID."
+        - "relationship_type is composes and direction is source-to-target."
+        - "Every target resolves to a canonical ArchitecturePattern."
+        - "The composition direction and minimum cardinality comply with the pinned BLU-to-AP model relationship."
+        - "Relationship lifecycle and provenance are validated using the pinned relationship schema."
+    - id: "VAL-05"
+      name: "Typed references and provenance"
+      stage: "after-profile-approval"
+      checks:
+        - "Every reference has an allowed entity type, exact source ID, owner repository and immutable source pin."
+        - "Referenced source record resolves at the pinned source snapshot."
+        - "Source lifecycle, source approval and local reference verification are not conflated."
+        - "Material unresolved references have an approved time-bounded deferral or are rejected."
+    - id: "VAL-06"
+      name: "Evidence and traceability"
+      stage: "after-profile-approval"
+      checks:
+        - "Scenario, architecture view, decision and evidence identifiers are unique within the record."
+        - "All cross-references resolve."
+        - "Material decisions link to evidence and affected views/scenarios."
+        - "Quality targets, controls, classification and operations evidence are complete for applicable scenarios."
+    - id: "VAL-07"
+      name: "Repository governance"
+      stage: "existing-plus-profile"
+      checks:
+        - "validate-allocation remains green against OpenDEAM v0.4.0."
+        - "validate-authorship remains green."
+        - "validate-entity-system is configured with the approved Blueprint profile and relationship rules."
+        - "Conformance results and source pins are included in release evidence."
+  existing_ci:
+    - workflow: ".github/workflows/validate-allocation.yml"
+      responsibility: "OpenDEAM allocation pointer conformance"
+    - workflow: ".github/workflows/validate-authorship.yml"
+      responsibility: "Cardinal authorship rules"
+    - workflow: ".github/workflows/validate-entity-system.yml"
+      responsibility: "General Entity System umbrella gate"
+  implementation_sequence:
+    - tranche: "I"
+      outcome: "Upstream schema defect confirmed and corrected; immutable OpenDEA metamodel dependency pin agreed."
+      deliverables:
+        - "Upstream schema change request and corrected generated Blueprint schema"
+        - "Metamodel dependency pointer proposal"
+    - tranche: "II"
+      outcome: "Catalogue profile overlay approved."
+      deliverables:
+        - "Blueprint profile JSON Schema"
+        - "Typed-reference profile contract"
+        - "Lifecycle and composition policy"
+    - tranche: "III"
+      outcome: "Executable semantic conformance checks implemented."
+      deliverables:
+        - "Schema validator"
+        - "Composition/reference/evidence validator"
+        - "Positive and negative test fixtures"
+        - "CI workflow integration"
+    - tranche: "IV"
+      outcome: "Pilot record authoring becomes eligible after evidence and governance gates."
+      deliverables:
+        - "No automatic admission"
+        - "Independent pilot readiness review"
+        - "Canonical BLU record only after explicit approval"
+  current_repository_state:
+    opendeam_allocation_status: "planned"
+    metamodel_entity_lifecycle_status: "scaffold"
+    canonical_blueprint_record_count: 0
+    canonical_record_authoring_enabled: false
+    next_blocking_dependencies:
+      - "Upstream Blueprint schema version-pattern correction"
+      - "Immutable OpenDEA metamodel dependency pin"
+      - "Approved catalogue profile and approval governance decision"

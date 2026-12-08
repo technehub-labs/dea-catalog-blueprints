@@ -2,66 +2,70 @@ blueprint_admission_model:
   schema_version: "0.1.0"
   status: "research-proposal"
   normative: false
-  lifecycle_authority:
-    repository: "technehub-labs/dea-architecture-framework"
-    path: "model/opendeam-model.yaml"
-    ref: "v0.4.0"
-    version: "0.4.0"
-    ordered_states:
-      - "proposed"
-      - "planned"
-      - "scaffold"
-      - "existing"
-      - "deprecated"
-      - "retired"
-    forward_transition_policy: "PR and patch version bump"
-    backward_transition_or_retirement_policy: "ADR and minor version bump"
-  independent_state_axes:
-    lifecycle:
-      describes: "Maturity of the catalogue asset under the pinned metamodel."
-      controlled_by: "OpenDEAM root model and catalogue release governance."
-    record_review:
-      describes: "Review disposition for a particular record version."
-      status: "proposed-vocabulary"
+  lifecycle_axes:
+    opendeam_allocation:
+      authority:
+        repository: "technehub-labs/dea-architecture-framework"
+        path: "model/opendeam-model.yaml"
+        ref: "v0.4.0"
+        version: "0.4.0"
+      field: "entity.status"
+      current_value: "planned"
       values:
-        - "not-submitted"
-        - "in-review"
-        - "changes-requested"
-        - "accepted"
-        - "rejected"
+        - "proposed"
+        - "planned"
+        - "scaffold"
+        - "existing"
+        - "deprecated"
+        - "retired"
+      meaning: "Maturity of the Blueprint entity allocation in the OpenDEAM architecture model; not the lifecycle of an individual Blueprint record."
+      transition_policy: "Forward transition requires PR and patch version bump; backward transition or retirement requires ADR and minor version bump."
+    metamodel_entity:
+      authority:
+        repository: "technehub-labs/dea-metamodel"
+        normative_source: "metamodel/dea-metamodel.yaml"
+        metamodel_version: "1.0.0"
+        registry_path: "metamodel/registry/entities.yaml"
+        registry_commit: "88e001765ad5bfcbde2f9190dfbe6d845271e856"
+      entity_id: "dea:Blueprint"
+      field: "lifecycle"
+      current_value: "scaffold"
+      meaning: "Maturity of the Blueprint entity definition in the normative OpenDEA metamodel; distinct from the OpenDEAM allocation status and individual records."
+    blueprint_record:
+      authority:
+        repository: "technehub-labs/dea-metamodel"
+        schema_path: "schemas/entities/blueprint.json"
+        schema_commit: "8da4ebf96f9855a1a1571952f225aaba36951183"
+        schema_metamodel_version: "1.0.0"
+        lifecycle_vocabulary: "metamodel/vocabularies/lifecycle.yaml"
+        lifecycle_vocabulary_version: "0.9.0"
+        lifecycle_vocabulary_commit: "06a33d06c3d36d2864231797097645e71e958d25"
+      field: "lifecycle_status"
+      values:
+        - "proposed"
+        - "planned"
+        - "active"
+        - "deprecated"
+        - "retired"
+      meaning: "Lifecycle of an individual Blueprint record. The current schema exposes this property but does not include it in the required array."
+      catalogue_profile_requirement: "Propose lifecycle_status as required for admitted records, subject to profile approval."
+    record_review:
+      status: "not-standardized"
+      meaning: "Review/approval disposition for a specific record version. Do not invent or serialize a new approval vocabulary until the authoritative governance standard is identified."
       requires_governance_reconciliation: true
     source_reference_verification:
-      describes: "Whether a typed external reference resolves to the intended source record and immutable source snapshot."
-      status: "proposed-vocabulary"
+      status: "research-proposal"
       values:
         - "verified"
         - "unverified"
         - "unresolved"
         - "not-applicable"
         - "deferred"
+      meaning: "Local verification of a typed external reference; independent of the source record lifecycle and source approval."
     source_approval:
-      describes: "Approval state assigned by the owning source catalogue."
+      authority: "Owning source catalogue"
       copied_from_source: true
       must_not_be_inferred: true
-  lifecycle_interpretation:
-    proposed:
-      meaning: "The Blueprint entity or candidate is proposed for catalogue treatment; it is not an admitted reusable asset."
-      canonical_record_expected: false
-    planned:
-      meaning: "The catalogue entity/repository is planned; record-system infrastructure may exist, but canonical Blueprint admission is not yet authorised."
-      canonical_record_expected: false
-    scaffold:
-      meaning: "The repository and required record structure are established and conformant; the catalogue is ready for governed record authoring."
-      canonical_record_expected: false
-    existing:
-      meaning: "The Blueprint catalogue is populated with conformant, governed canonical records."
-      canonical_record_expected: true
-    deprecated:
-      meaning: "The catalogue or record is retained for continuity but should not be selected for new use."
-      canonical_record_expected: "existing record retained with replacement guidance where applicable"
-    retired:
-      meaning: "The catalogue or record is no longer maintained or recommended; identity and historical traceability are retained."
-      canonical_record_expected: "historical record retained according to repository policy"
   gates:
     - id: "A1"
       name: "Entity qualification"
@@ -87,7 +91,7 @@ blueprint_admission_model:
       name: "Record contract and schema"
       required_for: "scaffold"
       criteria:
-        - "The record profile is approved and reconciled with the exact schema compatible with pinned OpenDEAM v0.4.0."
+        - "The catalogue profile is reconciled with the OpenDEA Metamodel 1.0.0 Blueprint schema and its lifecycle vocabulary, while retaining the separate OpenDEAM v0.4.0 allocation pin."
         - "Identity, composition, reference, evidence and governance structures validate."
         - "No conflicting lifecycle vocabulary is introduced."
     - id: "A5"
@@ -168,11 +172,32 @@ blueprint_admission_model:
         - "Historical traceability and consumer impact assessment"
   blocking_conformance_findings:
     - id: "BCF-01"
-      issue: "Current dea-metamodel/main Blueprint schema reports metamodel_version 1.0.0 and lifecycle values that differ from pinned OpenDEAM v0.4.0."
-      resolution: "Locate or publish the exact Blueprint schema compatible with the pinned root model; do not adopt main-branch schema by assumption."
+      issue: "The repository pins OpenDEAM v0.4.0 but does not independently pin the OpenDEA Metamodel version or generated Blueprint schema commit."
+      resolution: "Add an explicit metamodel/schema pointer or equivalent immutable dependency declaration, distinct from metamodel-pointer.yaml."
       blocks:
-        - "Normative schema adoption"
+        - "Reproducible schema validation"
         - "Canonical Blueprint admission"
+    - id: "BCF-02"
+      issue: "The current Blueprint schema version field pattern appears over-escaped in the generated JSON Schema."
+      resolution: "Raise a defect with dea-metamodel maintainers and verify a corrected generated schema using positive and negative version-format fixtures."
+      blocks:
+        - "Reliable schema validation"
+        - "Canonical Blueprint admission"
+    - id: "BCF-03"
+      issue: "The Blueprint schema does not require lifecycle_status and its relationships array is optional; it does not enforce the BLU-to-AP minimum composition cardinality."
+      resolution: "Define an approved catalogue profile overlay and semantic relationship validator without modifying the upstream generated schema."
+      blocks:
+        - "Canonical Blueprint admission"
+    - id: "BCF-04"
+      issue: "Record review/approval vocabulary has not been reconciled with an authoritative governance standard."
+      resolution: "Identify the governing approval standard before adding approval fields or enum validation."
+      blocks:
+        - "Normative approval-state validation"
+    - id: "BCF-05"
+      issue: "The candidate evidence base does not yet include concrete adopter and stakeholder validation."
+      resolution: "Complete stakeholder evidence and validate the ESI view model against a real or anonymised adopter context."
+      blocks:
+        - "ESI canonical record admission"
     - id: "BCF-02"
       issue: "Approval and review vocabulary for Blueprint record versions has not been reconciled with existing repository and org-wide governance standards."
       resolution: "Identify the authoritative approval vocabulary and map the proposed review states before implementing validation."
@@ -188,7 +213,9 @@ blueprint_admission_model:
     candidate_name: "Enterprise Systems Integration"
     current_state: "research"
     canonical_record_created: false
-    repository_lifecycle_status: "planned"
+    opendeam_allocation_status: "planned"
+    metamodel_entity_lifecycle_status: "scaffold"
+    blueprint_record_lifecycle_status: null
     eligible_for_scaffold_transition: false
     eligible_for_existing_transition: false
     minimum_initial_scenarios:
