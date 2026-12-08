@@ -75,7 +75,7 @@ blueprint_conformance_plan:
       severity: "blocking"
       finding: "Blueprint version pattern does not accept semantic version 1.2.3 when evaluated as a parsed regular expression."
       source: "schemas/entities/blueprint.json"
-      action: "Raise upstream metamodel change request; fix normative source and generated schema; add positive and negative fixtures."
+      action: "Submitted upstream issue https://github.com/technehub-labs/dea-metamodel/issues/221; await correction in normative source and regenerated schema with positive and negative fixtures."
     - id: "SCH-002"
       severity: "blocking"
       finding: "lifecycle_status is declared but not included in the upstream schema required array."
@@ -91,7 +91,7 @@ blueprint_conformance_plan:
     - id: "SCH-005"
       severity: "blocking"
       finding: "OpenDEAM allocation pin and OpenDEA metamodel/schema pin are independent but only the former is declared in metamodel-pointer.yaml."
-      action: "Introduce an independently governed immutable metamodel dependency pointer."
+      action: "Research proposal recorded in research/METAMODEL-DEPENDENCY-POINTER-PROPOSAL.yaml; activate only after upstream authority and release status are confirmed."
   validation_layers:
     - id: "VAL-01"
       name: "Dependency pin integrity"
@@ -159,7 +159,7 @@ blueprint_conformance_plan:
       responsibility: "General Entity System umbrella gate"
   implementation_sequence:
     - tranche: "I"
-      outcome: "Upstream schema defect confirmed and corrected; immutable OpenDEA metamodel dependency pin agreed."
+      outcome: "Upstream schema correction requested; immutable OpenDEA metamodel dependency proposal documented. Both remain blocked pending upstream correction and release authority."
       deliverables:
         - "Upstream schema change request and corrected generated Blueprint schema"
         - "Metamodel dependency pointer proposal"

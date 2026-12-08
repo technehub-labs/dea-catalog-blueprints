@@ -1,0 +1,88 @@
+metamodel_dependency_pointer:
+  proposal_version: "0.1.0"
+  status: "research-proposal"
+  normative: false
+  activation_blocked: true
+  purpose: >
+    Define a reproducible, independently governed dependency on OpenDEA
+    Metamodel artifacts without changing the generated OpenDEAM allocation
+    pointer or treating mutable branch references as authoritative.
+
+  dependency_authority:
+    repository: "technehub-labs/dea-metamodel"
+    inspected_metamodel_version: "1.0.0"
+    inspected_manifest:
+      path: "metamodel/manifest.yaml"
+      ref: "8da4ebf96f9855a1a1571952f225aaba36951183"
+      git_blob_sha: "b1afd2d259c94725229bdff9c768f7397d22e81e"
+      declared_status: "draft"
+    authority_assessment: >
+      Candidate inspected snapshot only. The manifest status is draft;
+      this proposal does not assert that Metamodel 1.0.0 is a released
+      normative dependency. Activation requires an upstream release or
+      explicit maintainer authority decision.
+
+  dependency_artifacts:
+    blueprint_schema:
+      path: "schemas/entities/blueprint.json"
+      declared_metamodel_version: "1.0.0"
+      ref: "8da4ebf96f9855a1a1571952f225aaba36951183"
+      git_blob_sha: "30952d393a01afc91ef327f4c34433d6c603c31c"
+      dialect: "http://json-schema.org/draft-07/schema#"
+      status: "blocked-upstream-defect"
+      defect_issue: "https://github.com/technehub-labs/dea-metamodel/issues/221"
+    relationship_instance_schema:
+      path: "schemas/relationships/relationship-instance.json"
+      declared_metamodel_version: "1.0.0"
+      ref: "8da4ebf96f9855a1a1571952f225aaba36951183"
+      git_blob_sha: "fbe116255bf108c47f90c7aa941d68af1175cbfa"
+      dialect: "http://json-schema.org/draft-07/schema#"
+      status: "inspected"
+    lifecycle_vocabulary:
+      path: "metamodel/vocabularies/lifecycle.yaml"
+      version: "0.9.0"
+      ref: "06a33d06c3d36d2864231797097645e71e958d25"
+      git_blob_sha: "ad361f0a41ca91aba5487cb05cc56fe45ea6e98f"
+      status: "inspected"
+
+  identity_and_integrity_rules:
+    - "Each artifact is identified by repository, path, immutable commit ref and Git blob SHA."
+    - "A tag or semantic version is descriptive metadata; the resolved commit and artifact identity remain authoritative."
+    - "The dependency lock must be updated atomically through review when any artifact pin changes."
+    - "CI must fetch only the pinned refs and verify the returned artifact identity before validation."
+    - "A missing ref, changed blob identity, or digest mismatch is a hard failure."
+    - "Do not use main, latest, or another mutable branch as a validation dependency."
+    - "Do not infer that independently inspected commits form one released metamodel snapshot."
+
+  activation_gates:
+    - id: "DEP-G01"
+      requirement: "Upstream maintainer confirms the normative release or authority status of Metamodel 1.0.0 or a successor."
+      current: "blocked"
+    - id: "DEP-G02"
+      requirement: "Blueprint version-pattern defect is corrected in normative source and regenerated artifact."
+      current: "blocked"
+      evidence: "https://github.com/technehub-labs/dea-metamodel/issues/221"
+    - id: "DEP-G03"
+      requirement: "Blueprint, relationship and lifecycle artifacts are verified as compatible within the selected immutable dependency set."
+      current: "pending"
+    - id: "DEP-G04"
+      requirement: "Artifact pins and digests are reviewed and promoted into an active dependency lock."
+      current: "not-started"
+    - id: "DEP-G05"
+      requirement: "Dependency integrity validation runs in CI and fails closed on drift."
+      current: "not-started"
+
+  separation_from_allocation_pointer:
+    existing_pointer: "metamodel-pointer.yaml"
+    existing_pointer_authority: "technehub-labs/dea-architecture-framework"
+    existing_pointer_ref: "v0.4.0"
+    rule: >
+      The existing OpenDEAM allocation pointer remains generated and authoritative
+      for repository allocation. This proposal is a separate dependency declaration
+      for OpenDEA metamodel artifacts; it must not overwrite or reinterpret the
+      allocation pointer.
+
+  downstream_state:
+    allocation_status: "planned"
+    canonical_blueprint_record_count: 0
+    canonical_record_authoring_enabled: false
